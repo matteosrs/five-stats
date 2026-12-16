@@ -19,7 +19,10 @@ body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,B
 header{background:var(--s1);border-bottom:1px solid var(--line);padding:calc(20px + env(safe-area-inset-top)) 18px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px}
 .brand{font-family:var(--num);font-size:32px;font-weight:800;letter-spacing:.5px;line-height:1}
 .brand span{color:var(--amber)}
+.by{font-size:12px;font-weight:600;color:var(--amber);margin-top:5px;letter-spacing:.3px}
 .sub{font-size:12px;color:var(--muted);margin-top:6px}
+th.sorted,td.sorted{color:var(--amber)}
+td.sorted{background:rgba(245,185,66,.06)}
 header svg{width:84px;height:56px;color:var(--amber);opacity:.45;flex:none}
 main{max-width:680px;margin:0 auto;padding:16px}
 nav{position:fixed;bottom:0;left:0;right:0;background:var(--s1);border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:8px 2px calc(8px + env(safe-area-inset-bottom));z-index:5}
@@ -117,6 +120,7 @@ tr:last-child td{border-bottom:0}
 <header>
 <div>
 <div class="brand">Five <span>Stats</span></div>
+<div class="by">By Matteo.S</div>
 <div class="sub">Tes matchs, tes joueurs, tes stats.</div>
 </div>
 <svg viewBox="0 0 120 80" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="1" y="1" width="118" height="78" rx="5"/><line x1="60" y1="1" x2="60" y2="79"/><circle cx="60" cy="40" r="15"/></svg>
@@ -187,7 +191,15 @@ tr:last-child td{border-bottom:0}
 <section id="ranking" class="section">
 <h1>Classement</h1>
 <div class="card">
-<div class="row"><h2>Statistiques des joueurs</h2><span class="small">Par victoires</span></div>
+<h2>Statistiques des joueurs</h2>
+<label for="rankSort" style="margin-top:0">Trier par</label>
+<select id="rankSort">
+<option value="played">Matchs joués</option>
+<option value="wins" selected>Victoires</option>
+<option value="draws">Nuls</option>
+<option value="losses">Défaites</option>
+<option value="goals">Buts marqués</option>
+</select>
 <div id="rankingList"></div>
 </div>
 </section>
@@ -242,7 +254,10 @@ tr:last-child td{border-bottom:0}
 <script>
 const KEY='fiveStatsDataV1';
 const LIVE='fiveStatsLiveV1';
-let data=loadData(), current=null, vsPlayer='';
+let data=loadData(), current=null, vsPlayer='', rankSort='wins';
+document.addEventListener('DOMContentLoaded',()=>{
+document.getElementById('rankSort').onchange=e=>{rankSort=e.target.value;renderAll();};
+});
 
 function loadData(){
 try{
@@ -587,8 +602,9 @@ document.getElementById('recentMatches').innerHTML=data.matches.slice(0,4).map(m
 let sorted=[...data.players].map(p=>({p,s:statsFor(p.id)})).sort((a,b)=>b.s.goals-a.s.goals);
 document.getElementById('topScorers').innerHTML=sorted.slice(0,5).map((x,i)=>`<div class="player"><strong>${i+1}. ${esc(x.p.name)}</strong><span class="pill">${x.s.goals} but(s)</span></div>`).join('')||'<div class="empty">Ajoute des joueurs pour voir le classement.</div>';
 
-let ranked=[...data.players].map(p=>({p,s:statsFor(p.id)})).sort((a,b)=>b.s.wins-a.s.wins||b.s.goals-a.s.goals);
-document.getElementById('rankingList').innerHTML=ranked.length?`<table><thead><tr><th>Nom</th><th>Matchs</th><th>Buts</th><th>Vict.</th><th>Nul</th><th>Déf.</th></tr></thead><tbody>${ranked.map(x=>`<tr><td><strong>${esc(x.p.name)}</strong></td><td class="num">${x.s.played}</td><td class="num">${x.s.goals}</td><td class="num">${x.s.wins}</td><td class="num">${x.s.draws}</td><td class="num">${x.s.losses}</td></tr>`).join('')}</tbody></table>`:'<div class="empty">Aucun joueur enregistré.</div>';
+let ranked=[...data.players].map(p=>({p,s:statsFor(p.id)})).sort((a,b)=>b.s[rankSort]-a.s[rankSort]||b.s.wins-a.s.wins||b.s.goals-a.s.goals||a.p.name.localeCompare(b.p.name));
+let cols=[['played','Matchs'],['goals','Buts'],['wins','Vict.'],['draws','Nul'],['losses','Déf.']];
+document.getElementById('rankingList').innerHTML=ranked.length?`<table><thead><tr><th>Nom</th>${cols.map(c=>`<th class="${c[0]===rankSort?'sorted':''}">${c[1]}</th>`).join('')}</tr></thead><tbody>${ranked.map(x=>`<tr><td><strong>${esc(x.p.name)}</strong></td>${cols.map(c=>`<td class="num ${c[0]===rankSort?'sorted':''}">${x.s[c[0]]}</td>`).join('')}</tr>`).join('')}</tbody></table>`:'<div class="empty">Aucun joueur enregistré.</div>';
 
 document.getElementById('historyList').innerHTML=data.matches.map(m=>matchHTML(m,true)).join('')||'<div class="card"><div class="empty">Tes matchs terminés apparaîtront ici.</div></div>';
 document.querySelectorAll('[data-delmatch]').forEach(b=>b.onclick=()=>{
