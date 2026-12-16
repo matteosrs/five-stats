@@ -1,4 +1,3 @@
-
 <!doctype html>
 <html lang="fr">
 <head>
@@ -53,9 +52,12 @@ label{font-size:13px;font-weight:700;display:block;margin-top:8px}
 .scorebox.b{background:#e9f0fb;color:#2452a0}
 .scorebox strong{font-size:40px;display:block}
 .scorebox span{font-size:12px;font-weight:750}
-.goalbuttons{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:12px 0}
-.goalbuttons button{padding:14px 8px}
-.event{padding:10px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:8px;font-size:13px}
+.pbtn{width:100%;display:flex;align-items:center;justify-content:space-between;gap:6px;border:0;border-radius:11px;padding:14px 11px;margin-bottom:8px;font-weight:750;font-size:14px;background:#fff;color:var(--text);box-shadow:0 1px 3px #13263c14;-webkit-tap-highlight-color:transparent}
+.pbtn:active{transform:scale(.97)}
+.team.a .pbtn .goals{color:var(--green)}
+.team.b .pbtn .goals{color:var(--blue)}
+.pbtn .goals{font-size:13px;font-weight:800;white-space:nowrap}
+.event{padding:10px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13px}
 .event:last-child{border:0}
 .hidden{display:none!important}
 .section{display:none}
@@ -109,6 +111,8 @@ tr:last-child td{border-bottom:0}
 
 <section id="newmatch" class="section">
 <h1>Nouveau match</h1>
+
+<div id="setupCard">
 <div class="notice">Sélectionne les joueurs présents et répartis-les dans les deux équipes. Un joueur ne peut être que dans une seule équipe.</div>
 <div class="card">
 <label for="matchDate">Date du match</label>
@@ -119,6 +123,7 @@ tr:last-child td{border-bottom:0}
 </div>
 <button class="primary" id="startMatch" style="width:100%;margin-top:14px">Commencer le match</button>
 </div>
+</div>
 
 <div id="liveMatch" class="card hidden">
 <div class="row"><h2>Match en cours</h2><span class="pill">EN DIRECT</span></div>
@@ -126,26 +131,19 @@ tr:last-child td{border-bottom:0}
 <div class="scorebox a"><span>ÉQUIPE A</span><strong id="scoreA">0</strong></div>
 <div class="scorebox b"><span>ÉQUIPE B</span><strong id="scoreB">0</strong></div>
 </div>
-<div class="goalbuttons">
-<button class="primary" id="goalA">⚽ But équipe A</button>
-<button class="primary" id="goalB" style="background:var(--blue)">⚽ But équipe B</button>
-</div>
-<div id="goalForm" class="hidden">
-<label for="scorerSelect">Qui a marqué ?</label>
-<select id="scorerSelect"></select>
-<button class="primary" id="confirmGoal" style="width:100%">Valider le but</button>
-<button class="secondary" id="cancelGoal" style="width:100%;margin-top:7px">Annuler</button>
-</div>
+<p class="small" style="margin:14px 0 8px">Touche le nom d'un joueur pour lui ajouter un but.</p>
+<div class="teamGrid" id="liveTeams"></div>
 <h2 style="margin-top:18px">Buts du match</h2>
 <div id="liveEvents"><div class="empty">Aucun but pour le moment.</div></div>
 <button class="danger" id="finishMatch" style="width:100%;margin-top:15px">Terminer et enregistrer le match</button>
+<button class="secondary" id="discardMatch" style="width:100%;margin-top:8px">Abandonner ce match</button>
 </div>
 </section>
 
 <section id="ranking" class="section">
 <h1>Classement</h1>
 <div class="card">
-<div class="row"><h2>Classement des joueurs</h2><span class="small">Par victoires</span></div>
+<div class="row"><h2>Statistiques des joueurs</h2><span class="small">Par victoires</span></div>
 <div id="rankingList"></div>
 </div>
 </section>
@@ -167,7 +165,8 @@ tr:last-child td{border-bottom:0}
 
 <script>
 const KEY='fiveStatsDataV1';
-let data=loadData(), current=null, pendingTeam=null;
+const LIVE='fiveStatsLiveV1';
+let data=loadData(), current=null;
 
 function loadData(){
 try{return JSON.parse(localStorage.getItem(KEY))||{players:[],matches:[]}}
@@ -177,6 +176,13 @@ catch(e){return {players:[],matches:[]}}
 function save(){
 localStorage.setItem(KEY,JSON.stringify(data));
 renderAll();
+}
+
+function saveLive(){
+try{
+if(current)localStorage.setItem(LIVE,JSON.stringify(current));
+else localStorage.removeItem(LIVE);
+}catch(e){}
 }
 
 function esc(s){
@@ -205,7 +211,7 @@ return data.players.find(p=>p.id===id)?.name||'Joueur supprimé';
 function showPage(id){
 document.querySelectorAll('.section').forEach(x=>x.classList.toggle('active',x.id===id));
 document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===id));
-if(id==='newmatch')renderTeamChoices();
+if(id==='newmatch'&&!current)renderTeamChoices();
 renderAll();
 }
 
@@ -260,6 +266,11 @@ if(other)other.checked=false;
 
 document.getElementById('matchDate').value=new Date().toISOString().slice(0,10);
 
+function showLive(on){
+document.getElementById('liveMatch').classList.toggle('hidden',!on);
+document.getElementById('setupCard').classList.toggle('hidden',on);
+}
+
 document.getElementById('startMatch').onclick=()=>{
 let a=[...document.querySelectorAll('#teamAChoices input:checked')].map(x=>x.value);
 let b=[...document.querySelectorAll('#teamBChoices input:checked')].map(x=>x.value);
@@ -268,37 +279,53 @@ alert('Choisis au moins un joueur dans chaque équipe.');
 return;
 }
 current={date:document.getElementById('matchDate').value,teamA:a,teamB:b,scoreA:0,scoreB:0,events:[]};
-document.getElementById('liveMatch').classList.remove('hidden');
-document.getElementById('startMatch').disabled=true;
+saveLive();
+showLive(true);
 renderLive();
 };
 
-function openGoal(side){
-if(!current)return;
-pendingTeam=side;
-let ids=side==='A'?current.teamA:current.teamB;
-document.getElementById('scorerSelect').innerHTML=ids.map(id=>`<option value="${id}">${esc(playerName(id))}</option>`).join('');
-document.getElementById('goalForm').classList.remove('hidden');
+function recalc(){
+current.scoreA=current.events.filter(e=>e.side==='A').length;
+current.scoreB=current.events.filter(e=>e.side==='B').length;
 }
 
-document.getElementById('goalA').onclick=()=>openGoal('A');
-document.getElementById('goalB').onclick=()=>openGoal('B');
-document.getElementById('cancelGoal').onclick=()=>document.getElementById('goalForm').classList.add('hidden');
-
-document.getElementById('confirmGoal').onclick=()=>{
-let scorer=document.getElementById('scorerSelect').value;
-if(!scorer)return;
-current.events.push({side:pendingTeam,scorer});
-if(pendingTeam==='A')current.scoreA++;
-else current.scoreB++;
-document.getElementById('goalForm').classList.add('hidden');
+function addGoal(side,id){
+if(!current)return;
+current.events.push({side,scorer:id});
+recalc();
+saveLive();
 renderLive();
-};
+}
+
+function removeGoal(index){
+if(!current)return;
+current.events.splice(index,1);
+recalc();
+saveLive();
+renderLive();
+}
 
 function renderLive(){
+if(!current)return;
 document.getElementById('scoreA').textContent=current.scoreA;
 document.getElementById('scoreB').textContent=current.scoreB;
-document.getElementById('liveEvents').innerHTML=current.events.length?current.events.map((e,i)=>`<div class="event"><span>⚽ ${esc(playerName(e.scorer))} <span class="small">· Équipe ${e.side}</span></span><span class="small">But ${i+1}</span></div>`).reverse().join(''):'<div class="empty">Aucun but pour le moment.</div>';
+
+document.getElementById('liveTeams').innerHTML=['A','B'].map(side=>{
+let ids=side==='A'?current.teamA:current.teamB;
+return `<div class="team ${side.toLowerCase()}"><h3>${side==='A'?'🟢':'🔵'} Équipe ${side}</h3>${ids.map(id=>{
+let n=current.events.filter(e=>e.scorer===id).length;
+return `<button class="pbtn" data-side="${side}" data-id="${id}"><span>${esc(playerName(id))}</span><span class="goals">${n?'⚽ '+n:'+'}</span></button>`;
+}).join('')}</div>`;
+}).join('');
+document.querySelectorAll('#liveTeams .pbtn').forEach(b=>b.onclick=()=>addGoal(b.dataset.side,b.dataset.id));
+
+let el=document.getElementById('liveEvents');
+if(!current.events.length){
+el.innerHTML='<div class="empty">Aucun but pour le moment.</div>';
+}else{
+el.innerHTML=current.events.map((e,i)=>`<div class="event"><span>⚽ <strong>${esc(playerName(e.scorer))}</strong> <span class="small">· Équipe ${e.side} · But ${i+1}</span></span><button class="danger" data-undo="${i}" style="padding:7px 10px;font-size:12px">Annuler</button></div>`).reverse().join('');
+el.querySelectorAll('[data-undo]').forEach(b=>b.onclick=()=>removeGoal(Number(b.dataset.undo)));
+}
 }
 
 document.getElementById('finishMatch').onclick=()=>{
@@ -306,12 +333,20 @@ if(!current)return;
 if(!confirm('Terminer et enregistrer ce match ?'))return;
 data.matches.unshift({...current,id:Date.now()});
 current=null;
-document.getElementById('liveMatch').classList.add('hidden');
-document.getElementById('startMatch').disabled=false;
-document.getElementById('goalForm').classList.add('hidden');
+saveLive();
+showLive(false);
 document.querySelectorAll('#teamAChoices input,#teamBChoices input').forEach(x=>x.checked=false);
 save();
 showPage('history');
+};
+
+document.getElementById('discardMatch').onclick=()=>{
+if(!current)return;
+if(!confirm('Abandonner ce match ? Aucun but ne sera enregistré.'))return;
+current=null;
+saveLive();
+showLive(false);
+renderTeamChoices();
 };
 
 function resultText(m){
@@ -329,10 +364,13 @@ let goals=data.matches.reduce((n,m)=>n+m.events.length,0);
 document.getElementById('dashboardStats').innerHTML=`<div class="stat"><strong>${played}</strong><span>Matchs</span></div><div class="stat"><strong>${goals}</strong><span>Buts</span></div><div class="stat"><strong>${data.players.length}</strong><span>Joueurs</span></div>`;
 document.getElementById('matchCount').textContent=played+' enregistré(s)';
 document.getElementById('recentMatches').innerHTML=data.matches.slice(0,4).map(m=>matchHTML(m)).join('')||'<div class="empty">Aucun match enregistré.</div>';
+
 let sorted=[...data.players].map(p=>({p,s:statsFor(p.id)})).sort((a,b)=>b.s.goals-a.s.goals);
 document.getElementById('topScorers').innerHTML=sorted.slice(0,5).map((x,i)=>`<div class="player"><strong>${i+1}. ${esc(x.p.name)}</strong><span class="pill">${x.s.goals} but(s)</span></div>`).join('')||'<div class="empty">Ajoute des joueurs pour voir le classement.</div>';
+
 let ranked=[...data.players].map(p=>({p,s:statsFor(p.id)})).sort((a,b)=>b.s.wins-a.s.wins||b.s.goals-a.s.goals);
 document.getElementById('rankingList').innerHTML=ranked.length?`<table><thead><tr><th>Nom</th><th>Matchs</th><th>Buts</th><th>Vict.</th><th>Nul</th><th>Déf.</th></tr></thead><tbody>${ranked.map(x=>`<tr><td><strong>${esc(x.p.name)}</strong></td><td>${x.s.played}</td><td>${x.s.goals}</td><td>${x.s.wins}</td><td>${x.s.draws}</td><td>${x.s.losses}</td></tr>`).join('')}</tbody></table>`:'<div class="empty">Aucun joueur enregistré.</div>';
+
 document.getElementById('historyList').innerHTML=data.matches.map(m=>matchHTML(m,true)).join('')||'<div class="empty">Tes matchs terminés apparaîtront ici.</div>';
 document.querySelectorAll('[data-delmatch]').forEach(b=>b.onclick=()=>{
 if(confirm('Supprimer ce match ? Les statistiques des joueurs seront recalculées.')){
@@ -340,9 +378,19 @@ data.matches=data.matches.filter(m=>String(m.id)!==b.dataset.delmatch);
 save();
 }
 });
-
+}
 
 renderAll();
+renderTeamChoices();
+
+try{
+let saved=JSON.parse(localStorage.getItem(LIVE));
+if(saved&&saved.teamA&&saved.teamB&&Array.isArray(saved.events)){
+current=saved;
+showLive(true);
+renderLive();
+}
+}catch(e){}
 </script>
 </body>
 </html>
