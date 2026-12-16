@@ -44,9 +44,12 @@ button{font:inherit;cursor:pointer}
 .secondary{background:var(--s2);color:var(--text)}
 .danger{background:rgba(239,106,106,.13);color:#ff8d8d}
 button:disabled{opacity:.45}
-input,select{width:100%;padding:13px;border:1px solid var(--line);border-radius:11px;font:inherit;background:var(--s2);color:var(--text);margin:6px 0 12px}
-input:focus,select:focus{outline:2px solid var(--amber);outline-offset:1px}
+input,select,textarea{width:100%;padding:13px;border:1px solid var(--line);border-radius:11px;font:inherit;background:var(--s2);color:var(--text);margin:6px 0 12px}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--amber);outline-offset:1px}
 input[type=checkbox]{accent-color:var(--amber)}
+input[type=date]{-webkit-appearance:none;appearance:none;display:block;width:100%;min-width:0;max-width:100%;height:50px;line-height:normal;text-align:left}
+input[type=date]::-webkit-date-and-time-value{text-align:left;min-height:1.2em;margin:0}
+input[type=date]::-webkit-calendar-picker-indicator{opacity:.7}
 label{font-size:13px;font-weight:600;display:block;margin-top:8px}
 .player{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}
 .player:last-child{border:0}
@@ -154,6 +157,17 @@ tr:last-child td{border-bottom:0}
 <div class="card">
 <div class="row"><h2>Liste des joueurs</h2><span class="small" id="playerCount"></span></div>
 <div id="playerList"></div>
+</div>
+<div class="card">
+<h2>Sauvegarde</h2>
+<p class="hint">Exporte tes données pour les garder en sécurité ou les transférer sur un autre téléphone.</p>
+<button class="primary" id="exportBtn" style="width:100%">Exporter mes données</button>
+<button class="secondary" id="copyBtn" style="width:100%;margin-top:8px">Copier la sauvegarde</button>
+<label for="importFile" style="margin-top:18px">Importer une sauvegarde (fichier)</label>
+<input id="importFile" type="file" accept=".json,application/json">
+<label for="importText">Ou colle ici le texte copié</label>
+<textarea id="importText" rows="3" placeholder="Colle la sauvegarde ici"></textarea>
+<button class="secondary" id="importTextBtn" style="width:100%">Importer le texte collé</button>
 </div>
 </section>
 
@@ -616,6 +630,69 @@ save();
 
 renderStats();
 }
+
+/* ---------- Sauvegarde ---------- */
+function backupText(){
+return JSON.stringify({app:'five-stats',version:1,exportedAt:new Date().toISOString(),data:{players:data.players,matches:data.matches}},null,1);
+}
+
+document.getElementById('exportBtn').onclick=async()=>{
+let text=backupText();
+let name='five-stats-sauvegarde-'+new Date().toISOString().slice(0,10)+'.json';
+try{
+let file=new File([text],name,{type:'application/json'});
+if(navigator.canShare&&navigator.canShare({files:[file]})){
+await navigator.share({files:[file],title:'Sauvegarde Five Stats'});
+return;
+}
+}catch(e){
+if(e&&e.name==='AbortError')return;
+}
+let a=document.createElement('a');
+a.href=URL.createObjectURL(new Blob([text],{type:'application/json'}));
+a.download=name;
+document.body.appendChild(a);
+a.click();
+a.remove();
+};
+
+document.getElementById('copyBtn').onclick=()=>{
+if(!navigator.clipboard){alert('Copie impossible sur ce navigateur. Utilise plutôt « Exporter mes données ».');return;}
+navigator.clipboard.writeText(backupText())
+.then(()=>alert('Sauvegarde copiée. Colle-la par exemple dans une note ou un message à toi-même.'))
+.catch(()=>alert('Copie impossible. Utilise plutôt « Exporter mes données ».'));
+};
+
+function importData(text){
+let parsed;
+try{parsed=JSON.parse(text)}
+catch(e){alert('Ce contenu n’est pas une sauvegarde valide.');return}
+let d=parsed&&parsed.data?parsed.data:parsed;
+let ok=d&&Array.isArray(d.players)&&Array.isArray(d.matches)
+&&d.players.every(p=>p&&p.id&&typeof p.name==='string')
+&&d.matches.every(m=>m&&Array.isArray(m.teamA)&&Array.isArray(m.teamB)&&Array.isArray(m.events)&&typeof m.scoreA==='number'&&typeof m.scoreB==='number');
+if(!ok){alert('Ce fichier n’est pas une sauvegarde Five Stats valide.');return}
+if(!confirm(`Remplacer tes données actuelles par cette sauvegarde (${d.players.length} joueur(s), ${d.matches.length} match(s)) ?`))return;
+data={players:d.players,matches:d.matches};
+save();
+alert('Sauvegarde importée.');
+}
+
+document.getElementById('importFile').onchange=e=>{
+let f=e.target.files[0];
+if(!f)return;
+let r=new FileReader();
+r.onload=()=>importData(String(r.result));
+r.readAsText(f);
+e.target.value='';
+};
+
+document.getElementById('importTextBtn').onclick=()=>{
+let t=document.getElementById('importText');
+if(!t.value.trim()){alert('Colle d’abord le texte de la sauvegarde.');return}
+importData(t.value);
+t.value='';
+};
 
 renderAll();
 renderTeamChoices();
