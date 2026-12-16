@@ -3,79 +3,123 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#14263e">
+<meta name="theme-color" content="#0d1216">
+<meta name="color-scheme" content="dark">
 <title>Five Stats</title>
 <style>
-:root{--navy:#14263e;--navy2:#203b5b;--green:#16834a;--blue:#2863b8;--bg:#f3f6fa;--card:#fff;--text:#172334;--muted:#718096;--line:#e4eaf1;--red:#c43d45}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding-bottom:88px}
-header{background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;padding:22px 18px 20px;border-radius:0 0 22px 22px}
-.brand{font-size:23px;font-weight:850;letter-spacing:.7px}
-.sub{font-size:11px;color:#c5d3e2;letter-spacing:1.2px;margin-top:4px}
+:root{
+--bg:#0d1216;--s1:#151d23;--s2:#1c2830;--line:#26333c;
+--text:#e8eef2;--muted:#8a99a6;
+--amber:#f5b942;--a:#ff8f5a;--b:#58b7f2;
+--win:#58d68d;--draw:#8a99a6;--loss:#ef6a6a;
+--num:"Avenir Next Condensed","DIN Condensed","Arial Narrow",-apple-system,sans-serif;
+color-scheme:dark}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding-bottom:92px}
+header{background:var(--s1);border-bottom:1px solid var(--line);padding:calc(20px + env(safe-area-inset-top)) 18px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{font-family:var(--num);font-size:32px;font-weight:800;letter-spacing:.5px;line-height:1}
+.brand span{color:var(--amber)}
+.sub{font-size:12px;color:var(--muted);margin-top:6px}
+header svg{width:84px;height:56px;color:var(--amber);opacity:.45;flex:none}
 main{max-width:680px;margin:0 auto;padding:16px}
-nav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:9px 4px calc(9px + env(safe-area-inset-bottom));z-index:5}
-nav button{border:0;background:none;color:var(--muted);font-size:11px;padding:5px 7px;display:flex;flex-direction:column;align-items:center;gap:4px}
-nav button b{font-size:19px;font-weight:500}
-nav button.active{color:var(--green);font-weight:750}
-h1{font-size:23px;margin:6px 0 14px}
-h2{font-size:16px;margin:0 0 12px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:15px;margin-bottom:13px;box-shadow:0 2px 8px #13263c08}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
-.stat{background:#f5f8fb;border-radius:12px;padding:12px 8px}
-.stat strong{font-size:24px;display:block}
-.stat span{font-size:11px;color:var(--muted)}
+nav{position:fixed;bottom:0;left:0;right:0;background:var(--s1);border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:8px 2px calc(8px + env(safe-area-inset-bottom));z-index:5}
+nav button{border:0;background:none;color:var(--muted);font-size:10.5px;padding:5px 4px;display:flex;flex-direction:column;align-items:center;gap:4px;flex:1}
+nav button b{font-size:18px;font-weight:500;line-height:1}
+nav button.active{color:var(--amber);font-weight:700}
+h1{font-family:var(--num);font-size:30px;font-weight:800;margin:6px 0 14px;letter-spacing:.3px}
+h2{font-size:15px;margin:0 0 12px;font-weight:700}
+.card{background:var(--s1);border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:14px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
+.stat{background:var(--s1);border:1px solid var(--line);border-radius:14px;padding:14px 10px}
+.stat strong{font-family:var(--num);font-size:34px;display:block;line-height:1}
+.stat span{font-size:12px;color:var(--muted)}
 .row{display:flex;align-items:center;justify-content:space-between;gap:10px}
-.muted{color:var(--muted);font-size:13px}
 .small{font-size:12px;color:var(--muted)}
-button,.btn{font:inherit;cursor:pointer}
-.primary,.secondary,.danger,.teamBtn{border:0;border-radius:12px;padding:13px 15px;font-weight:750}
-.primary{background:var(--green);color:white}
-.secondary{background:#edf2f7;color:var(--navy)}
-.danger{background:#fff0f0;color:var(--red)}
+button{font:inherit;cursor:pointer}
+.primary,.secondary,.danger{border:0;border-radius:12px;padding:13px 15px;font-weight:700}
+.primary{background:var(--amber);color:#1a1305}
+.secondary{background:var(--s2);color:var(--text)}
+.danger{background:rgba(239,106,106,.13);color:#ff8d8d}
 button:disabled{opacity:.45}
-input,select{width:100%;padding:13px;border:1px solid #dce4ed;border-radius:11px;font:inherit;background:#fff;color:var(--text);margin:6px 0 12px}
-label{font-size:13px;font-weight:700;display:block;margin-top:8px}
-.player{display:flex;align-items:center;justify-content:space-between;padding:11px 0;border-bottom:1px solid var(--line)}
+input,select{width:100%;padding:13px;border:1px solid var(--line);border-radius:11px;font:inherit;background:var(--s2);color:var(--text);margin:6px 0 12px}
+input:focus,select:focus{outline:2px solid var(--amber);outline-offset:1px}
+input[type=checkbox]{accent-color:var(--amber)}
+label{font-size:13px;font-weight:600;display:block;margin-top:8px}
+.player{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}
 .player:last-child{border:0}
-.pill{font-size:11px;background:#eaf6ef;color:var(--green);padding:5px 8px;border-radius:30px;font-weight:700}
-.empty{text-align:center;padding:25px 10px;color:var(--muted);font-size:14px}
+.pill{font-size:12px;background:rgba(245,185,66,.14);color:var(--amber);padding:5px 10px;border-radius:30px;font-weight:700;white-space:nowrap}
+.empty{text-align:center;padding:24px 10px;color:var(--muted);font-size:14px}
 .teamGrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .team{border:1px solid var(--line);border-radius:14px;padding:12px}
-.team.a{background:#f0f8f2}
-.team.b{background:#f0f5fc}
-.team h3{margin:0 0 8px;font-size:14px}
-.check{display:flex;align-items:center;gap:7px;font-size:13px;padding:6px 0}
+.team.a{background:rgba(255,143,90,.07);border-color:rgba(255,143,90,.28)}
+.team.b{background:rgba(88,183,242,.07);border-color:rgba(88,183,242,.28)}
+.team h3{margin:0 0 8px;font-size:14px;display:flex;align-items:center;gap:7px}
+.team.a h3{color:var(--a)}
+.team.b h3{color:var(--b)}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:currentColor}
+.check{display:flex;align-items:center;gap:8px;font-size:14px;padding:7px 0;margin:0;font-weight:500}
 .check input{width:auto;margin:0}
 .score{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.scorebox{text-align:center;padding:15px;border-radius:14px}
-.scorebox.a{background:#e8f5ec;color:#176b36}
-.scorebox.b{background:#e9f0fb;color:#2452a0}
-.scorebox strong{font-size:40px;display:block}
-.scorebox span{font-size:12px;font-weight:750}
-.pbtn{width:100%;display:flex;align-items:center;justify-content:space-between;gap:6px;border:0;border-radius:11px;padding:14px 11px;margin-bottom:8px;font-weight:750;font-size:14px;background:#fff;color:var(--text);box-shadow:0 1px 3px #13263c14;-webkit-tap-highlight-color:transparent}
+.scorebox{text-align:center;padding:14px 10px;border-radius:14px;background:var(--s2);border:1px solid var(--line)}
+.scorebox strong{font-family:var(--num);font-size:60px;display:block;line-height:1;margin-top:4px}
+.scorebox span{font-size:12px;font-weight:700}
+.scorebox.a span,.scorebox.a strong{color:var(--a)}
+.scorebox.b span,.scorebox.b strong{color:var(--b)}
+.pbtn{width:100%;display:flex;align-items:center;justify-content:space-between;gap:6px;border:0;border-left:3px solid var(--line);border-radius:10px;padding:14px 11px;margin-bottom:8px;font-weight:700;font-size:14px;background:var(--s2);color:var(--text)}
 .pbtn:active{transform:scale(.97)}
-.team.a .pbtn .goals{color:var(--green)}
-.team.b .pbtn .goals{color:var(--blue)}
+.team.a .pbtn{border-left-color:var(--a)}
+.team.b .pbtn{border-left-color:var(--b)}
 .pbtn .goals{font-size:13px;font-weight:800;white-space:nowrap}
-.event{padding:10px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13px}
+.team.a .pbtn .goals{color:var(--a)}
+.team.b .pbtn .goals{color:var(--b)}
+.event{padding:10px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:14px}
 .event:last-child{border:0}
 .hidden{display:none!important}
 .section{display:none}
 .section.active{display:block}
-.notice{background:#fff8e6;border:1px solid #f1dfaa;border-radius:12px;padding:12px;font-size:12px;color:#765a16;margin-bottom:13px}
+.notice{background:rgba(245,185,66,.09);border:1px solid rgba(245,185,66,.25);border-radius:12px;padding:12px;font-size:13px;color:#e9c878;margin-bottom:14px}
 table{width:100%;border-collapse:collapse;font-size:13px}
-th{font-size:11px;color:var(--muted);text-align:center;padding:8px 4px;border-bottom:2px solid var(--line)}
-td{text-align:center;padding:11px 4px;border-bottom:1px solid var(--line)}
+th{font-size:11px;font-weight:600;color:var(--muted);text-align:center;padding:8px 4px;border-bottom:1px solid var(--line)}
+td{text-align:center;padding:12px 4px;border-bottom:1px solid var(--line)}
 th:first-child,td:first-child{text-align:left}
 tr:last-child td{border-bottom:0}
-@media(min-width:600px){main{padding-top:22px}.grid{gap:12px}}
+.num{font-family:var(--num);font-size:16px;font-weight:700}
+.mrow{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 0;border-bottom:1px solid var(--line)}
+.mrow:last-child{border:0}
+.mini{font-family:var(--num);font-size:26px;font-weight:800;line-height:1}
+.mhead{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.mdate{font-weight:700;font-size:14px;text-transform:capitalize}
+.mscore{display:flex;align-items:center;justify-content:center;gap:16px;font-family:var(--num);font-size:56px;font-weight:800;line-height:1;margin:14px 0}
+.mscore .sep{color:var(--muted);font-size:34px}
+.mscore .a{color:var(--a)}
+.mscore .b{color:var(--b)}
+.pl{display:flex;justify-content:space-between;gap:6px;font-size:13px;padding:5px 0}
+.pl .g{font-weight:800;white-space:nowrap}
+.team.a .pl .g{color:var(--a)}
+.team.b .pl .g{color:var(--b)}
+.win{color:var(--win)}
+.insights{display:grid;gap:10px;margin:14px 0}
+.insight{background:var(--s2);border-radius:14px;padding:13px 14px;border-left:3px solid var(--amber)}
+.insight.bad{border-left-color:var(--loss)}
+.insight.good{border-left-color:var(--win)}
+.insight .big{font-family:var(--num);font-size:24px;font-weight:800;margin:2px 0}
+.dots{display:inline-flex;gap:4px;justify-content:center}
+.dots i{width:10px;height:10px;border-radius:50%;display:block}
+.dots .V{background:var(--win)}
+.dots .N{background:var(--draw)}
+.dots .D{background:var(--loss)}
+.hint{font-size:12px;color:var(--muted);margin:-4px 0 10px}
+@media(min-width:600px){main{padding-top:22px}}
 </style>
 </head>
 <body>
 
 <header>
-<div class="brand">⚽ FIVE STATS</div>
-<div class="sub">TES MATCHS · TES JOUEURS · TES STATISTIQUES</div>
+<div>
+<div class="brand">Five <span>Stats</span></div>
+<div class="sub">Tes matchs, tes joueurs, tes stats.</div>
+</div>
+<svg viewBox="0 0 120 80" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="1" y="1" width="118" height="78" rx="5"/><line x1="60" y1="1" x2="60" y2="79"/><circle cx="60" cy="40" r="15"/></svg>
 </header>
 
 <main>
@@ -100,7 +144,7 @@ tr:last-child td{border-bottom:0}
 <form id="playerForm">
 <label for="playerName">Nom du joueur</label>
 <input id="playerName" maxlength="30" placeholder="Ex. Matt" required>
-<button class="primary" type="submit" style="width:100%">+ Ajouter le joueur</button>
+<button class="primary" type="submit" style="width:100%">Ajouter le joueur</button>
 </form>
 </div>
 <div class="card">
@@ -113,29 +157,29 @@ tr:last-child td{border-bottom:0}
 <h1>Nouveau match</h1>
 
 <div id="setupCard">
-<div class="notice">Sélectionne les joueurs présents et répartis-les dans les deux équipes. Un joueur ne peut être que dans une seule équipe.</div>
+<div class="notice">Coche les joueurs présents dans chaque équipe. Un joueur ne peut être que dans une seule équipe.</div>
 <div class="card">
 <label for="matchDate">Date du match</label>
 <input id="matchDate" type="date">
 <div class="teamGrid">
-<div class="team a"><h3>🟢 Équipe A</h3><div id="teamAChoices"></div></div>
-<div class="team b"><h3>🔵 Équipe B</h3><div id="teamBChoices"></div></div>
+<div class="team a"><h3><i class="dot"></i>Équipe A</h3><div id="teamAChoices"></div></div>
+<div class="team b"><h3><i class="dot"></i>Équipe B</h3><div id="teamBChoices"></div></div>
 </div>
 <button class="primary" id="startMatch" style="width:100%;margin-top:14px">Commencer le match</button>
 </div>
 </div>
 
 <div id="liveMatch" class="card hidden">
-<div class="row"><h2>Match en cours</h2><span class="pill">EN DIRECT</span></div>
+<div class="row"><h2>Match en cours</h2><span class="pill">En direct</span></div>
 <div class="score">
-<div class="scorebox a"><span>ÉQUIPE A</span><strong id="scoreA">0</strong></div>
-<div class="scorebox b"><span>ÉQUIPE B</span><strong id="scoreB">0</strong></div>
+<div class="scorebox a"><span>Équipe A</span><strong id="scoreA">0</strong></div>
+<div class="scorebox b"><span>Équipe B</span><strong id="scoreB">0</strong></div>
 </div>
 <p class="small" style="margin:14px 0 8px">Touche le nom d'un joueur pour lui ajouter un but.</p>
 <div class="teamGrid" id="liveTeams"></div>
 <h2 style="margin-top:18px">Buts du match</h2>
 <div id="liveEvents"><div class="empty">Aucun but pour le moment.</div></div>
-<button class="danger" id="finishMatch" style="width:100%;margin-top:15px">Terminer et enregistrer le match</button>
+<button class="primary" id="finishMatch" style="width:100%;margin-top:15px">Terminer et enregistrer le match</button>
 <button class="secondary" id="discardMatch" style="width:100%;margin-top:8px">Abandonner ce match</button>
 </div>
 </section>
@@ -148,9 +192,40 @@ tr:last-child td{border-bottom:0}
 </div>
 </section>
 
+<section id="stats" class="section">
+<h1>Analyses</h1>
+
+<div class="card">
+<h2>Forme et efficacité</h2>
+<div id="formBox"></div>
+</div>
+
+<div class="card">
+<h2>Duos qui gagnent ensemble</h2>
+<p class="hint">Duos de coéquipiers avec au moins 2 matchs joués ensemble.</p>
+<div id="duoBest"></div>
+</div>
+
+<div class="card">
+<h2>Duos à éviter</h2>
+<div id="duoWorst"></div>
+</div>
+
+<div class="card">
+<h2>Face à face</h2>
+<p class="hint">Choisis un joueur pour voir sa bête noire, sa victime favorite et son meilleur partenaire.</p>
+<div id="vsBox"></div>
+</div>
+
+<div class="card">
+<h2>Records</h2>
+<div id="recordsBox"></div>
+</div>
+</section>
+
 <section id="history" class="section">
 <h1>Historique</h1>
-<div class="card" id="historyList"></div>
+<div id="historyList"></div>
 </section>
 
 </main>
@@ -160,17 +235,20 @@ tr:last-child td{border-bottom:0}
 <button data-page="players"><b>♙</b>Joueurs</button>
 <button data-page="newmatch"><b>＋</b>Match</button>
 <button data-page="ranking"><b>🏆</b>Classement</button>
+<button data-page="stats"><b>◆</b>Analyses</button>
 <button data-page="history"><b>◷</b>Historique</button>
 </nav>
 
 <script>
 const KEY='fiveStatsDataV1';
 const LIVE='fiveStatsLiveV1';
-let data=loadData(), current=null;
+let data=loadData(), current=null, vsPlayer='';
 
 function loadData(){
-try{return JSON.parse(localStorage.getItem(KEY))||{players:[],matches:[]}}
-catch(e){return {players:[],matches:[]}}
+try{
+let d=JSON.parse(localStorage.getItem(KEY));
+return d&&Array.isArray(d.players)&&Array.isArray(d.matches)?d:{players:[],matches:[]};
+}catch(e){return {players:[],matches:[]}}
 }
 
 function save(){
@@ -189,34 +267,56 @@ function esc(s){
 return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 }
 
+/* ---------- Outils ---------- */
+function pExists(id){return data.players.some(p=>p.id===id)}
+function playerName(id){return data.players.find(p=>p.id===id)?.name||'Joueur supprimé'}
+function sideOf(m,id){return m.teamA.includes(id)?'A':m.teamB.includes(id)?'B':null}
+function resultFor(m,side){
+if(m.scoreA===m.scoreB)return 'N';
+return (m.scoreA>m.scoreB?'A':'B')===side?'V':'D';
+}
+function pct(w,n){return n?Math.round(w/n*100):0}
+function fmtDate(s){
+let d=new Date(s+'T12:00:00');
+if(isNaN(d))return s;
+return d.toLocaleDateString('fr-FR',{weekday:'short',day:'numeric',month:'long',year:'numeric'});
+}
+
 function statsFor(id){
 let s={played:0,wins:0,draws:0,losses:0,goals:0};
 data.matches.forEach(m=>{
-let side=m.teamA.includes(id)?'A':m.teamB.includes(id)?'B':null;
+let side=sideOf(m,id);
 if(!side)return;
 s.played++;
 s.goals+=m.events.filter(e=>e.scorer===id).length;
-let result=m.scoreA===m.scoreB?'draw':(m.scoreA>m.scoreB?'A':'B');
-if(result==='draw')s.draws++;
-else if(result===side)s.wins++;
+let r=resultFor(m,side);
+if(r==='N')s.draws++;
+else if(r==='V')s.wins++;
 else s.losses++;
 });
 return s;
 }
 
-function playerName(id){
-return data.players.find(p=>p.id===id)?.name||'Joueur supprimé';
+function formOf(id){
+let res=[];
+[...data.matches].reverse().forEach(m=>{
+let s=sideOf(m,id);
+if(s)res.push(resultFor(m,s));
+});
+return res.slice(-5);
 }
 
+/* ---------- Navigation ---------- */
 function showPage(id){
 document.querySelectorAll('.section').forEach(x=>x.classList.toggle('active',x.id===id));
 document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===id));
 if(id==='newmatch'&&!current)renderTeamChoices();
 renderAll();
+window.scrollTo(0,0);
 }
-
 document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
 
+/* ---------- Joueurs ---------- */
 document.getElementById('playerForm').addEventListener('submit',e=>{
 e.preventDefault();
 let input=document.getElementById('playerName'),name=input.value.trim();
@@ -237,7 +337,10 @@ if(!data.players.length){
 el.innerHTML='<div class="empty">Ajoute tes premiers joueurs pour commencer.</div>';
 return;
 }
-el.innerHTML=data.players.map(p=>`<div class="player"><div><strong>${esc(p.name)}</strong><div class="small">${statsFor(p.id).played} match(s) · ${statsFor(p.id).goals} but(s)</div></div><button class="danger" data-delete="${p.id}" style="padding:8px 10px">Supprimer</button></div>`).join('');
+el.innerHTML=data.players.map(p=>{
+let s=statsFor(p.id);
+return `<div class="player"><div><strong>${esc(p.name)}</strong><div class="small">${s.played} match(s) · ${s.goals} but(s)</div></div><button class="danger" data-delete="${p.id}" style="padding:8px 10px">Supprimer</button></div>`;
+}).join('');
 el.querySelectorAll('[data-delete]').forEach(b=>b.onclick=()=>{
 if(confirm('Supprimer ce joueur ? Ses anciens matchs conserveront une mention de joueur supprimé.')){
 data.players=data.players.filter(p=>p.id!==b.dataset.delete);
@@ -246,9 +349,10 @@ save();
 });
 }
 
+/* ---------- Nouveau match ---------- */
 function renderTeamChoices(){
 ['teamAChoices','teamBChoices'].forEach(id=>{
-document.getElementById(id).innerHTML=data.players.map(p=>`<label class="check"><input type="checkbox" value="${p.id}" data-side="${id}"> ${esc(p.name)}</label>`).join('')||'<div class="small">Ajoute des joueurs dans l’onglet Joueurs.</div>';
+document.getElementById(id).innerHTML=data.players.map(p=>`<label class="check"><input type="checkbox" value="${p.id}"> ${esc(p.name)}</label>`).join('')||'<div class="small">Ajoute des joueurs dans l’onglet Joueurs.</div>';
 });
 document.querySelectorAll('#teamAChoices input').forEach(x=>x.onchange=()=>{
 if(x.checked){
@@ -312,7 +416,7 @@ document.getElementById('scoreB').textContent=current.scoreB;
 
 document.getElementById('liveTeams').innerHTML=['A','B'].map(side=>{
 let ids=side==='A'?current.teamA:current.teamB;
-return `<div class="team ${side.toLowerCase()}"><h3>${side==='A'?'🟢':'🔵'} Équipe ${side}</h3>${ids.map(id=>{
+return `<div class="team ${side.toLowerCase()}"><h3><i class="dot"></i>Équipe ${side}</h3>${ids.map(id=>{
 let n=current.events.filter(e=>e.scorer===id).length;
 return `<button class="pbtn" data-side="${side}" data-id="${id}"><span>${esc(playerName(id))}</span><span class="goals">${n?'⚽ '+n:'+'}</span></button>`;
 }).join('')}</div>`;
@@ -349,35 +453,152 @@ showLive(false);
 renderTeamChoices();
 };
 
+/* ---------- Matchs (accueil + historique) ---------- */
 function resultText(m){
 return m.scoreA===m.scoreB?'Match nul':m.scoreA>m.scoreB?'Victoire équipe A':'Victoire équipe B';
 }
 
-function matchHTML(m,del){
-return `<div class="player"><div><strong>${m.scoreA} – ${m.scoreB}</strong><div class="small">${esc(m.date)} · ${resultText(m)}</div><div class="small">${m.events.length} but(s)</div></div>${del?`<button class="danger" data-delmatch="${m.id}" style="padding:8px 10px">Supprimer</button>`:''}</div>`;
+function teamLines(m,side){
+let ids=side==='A'?m.teamA:m.teamB;
+return ids.map(id=>{
+let n=m.events.filter(e=>e.scorer===id).length;
+return `<div class="pl"><span>${esc(playerName(id))}</span>${n?`<span class="g">⚽ ${n}</span>`:''}</div>`;
+}).join('');
 }
 
+function matchHTML(m,full){
+if(!full){
+return `<div class="mrow"><div><div class="mdate">${esc(fmtDate(m.date))}</div><div class="small">${resultText(m)} · ${m.events.length} but(s)</div></div><div class="mini"><span style="color:var(--a)">${m.scoreA}</span> – <span style="color:var(--b)">${m.scoreB}</span></div></div>`;
+}
+return `<div class="card"><div class="mhead"><div><div class="mdate">${esc(fmtDate(m.date))}</div><div class="small">${resultText(m)} · ${m.events.length} but(s)</div></div><button class="danger" data-delmatch="${m.id}" style="padding:8px 10px">Supprimer</button></div>
+<div class="mscore"><span class="a">${m.scoreA}</span><span class="sep">–</span><span class="b">${m.scoreB}</span></div>
+<div class="teamGrid"><div class="team a"><h3><i class="dot"></i>Équipe A</h3>${teamLines(m,'A')}</div><div class="team b"><h3><i class="dot"></i>Équipe B</h3>${teamLines(m,'B')}</div></div></div>`;
+}
+
+/* ---------- Analyses ---------- */
+function computeDuos(){
+let map={};
+data.matches.forEach(m=>{
+['A','B'].forEach(side=>{
+let ids=(side==='A'?m.teamA:m.teamB).filter(pExists);
+let r=resultFor(m,side);
+for(let i=0;i<ids.length;i++)for(let j=i+1;j<ids.length;j++){
+let k=ids[i]<ids[j]?ids[i]+'|'+ids[j]:ids[j]+'|'+ids[i];
+let o=map[k]||(map[k]={a:ids[i],b:ids[j],played:0,V:0,N:0,D:0});
+o.played++;o[r]++;
+}
+});
+});
+return Object.values(map).filter(d=>d.played>=2);
+}
+
+function duoRow(d){
+return `<div class="player"><div><strong>${esc(playerName(d.a))} &amp; ${esc(playerName(d.b))}</strong><div class="small">${d.played} matchs · ${d.V} V · ${d.N} N · ${d.D} D</div></div><span class="pill">${pct(d.V,d.played)}%</span></div>`;
+}
+
+function computeVs(p){
+let opp={},mate={};
+data.matches.forEach(m=>{
+let s=sideOf(m,p);
+if(!s)return;
+let r=resultFor(m,s);
+[...m.teamA.map(id=>[id,'A']),...m.teamB.map(id=>[id,'B'])].forEach(([id,sd])=>{
+if(id===p||!pExists(id))return;
+let t=sd===s?mate:opp;
+let o=t[id]||(t[id]={id,played:0,V:0,N:0,D:0});
+o.played++;o[r]++;
+});
+});
+return {opp:Object.values(opp),mate:Object.values(mate)};
+}
+
+function insight(cls,label,o,tail){
+if(!o)return `<div class="insight ${cls}"><div class="small">${label}</div><div class="small" style="margin-top:4px">Pas encore assez de matchs (2 minimum).</div></div>`;
+return `<div class="insight ${cls}"><div class="small">${label}</div><div class="big">${esc(playerName(o.id))}</div><div class="small">${tail(o)}</div></div>`;
+}
+
+function renderVs(){
+let box=document.getElementById('vsBox');
+if(!data.players.length){
+box.innerHTML='<div class="empty">Ajoute des joueurs pour voir les face-à-face.</div>';
+return;
+}
+if(!pExists(vsPlayer))vsPlayer=data.players[0].id;
+let {opp,mate}=computeVs(vsPlayer);
+let nemesis=opp.filter(o=>o.played>=2&&o.D>0).sort((x,y)=>pct(x.V,x.played)-pct(y.V,y.played)||y.D-x.D||y.played-x.played)[0];
+let victim=opp.filter(o=>o.played>=2&&o.V>0).sort((x,y)=>pct(y.V,y.played)-pct(x.V,x.played)||y.V-x.V||y.played-x.played)[0];
+let partner=mate.filter(o=>o.played>=2&&o.V>0).sort((x,y)=>pct(y.V,y.played)-pct(x.V,x.played)||y.V-x.V||y.played-x.played)[0];
+let rec=o=>`${o.V} V · ${o.N} N · ${o.D} D sur ${o.played} matchs`;
+let rows=opp.sort((x,y)=>y.played-x.played);
+box.innerHTML=`<select id="vsSelect">${data.players.map(p=>`<option value="${p.id}" ${p.id===vsPlayer?'selected':''}>${esc(p.name)}</option>`).join('')}</select>
+<div class="insights">
+${insight('bad','Bête noire',nemesis,rec)}
+${insight('good','Victime favorite',victim,rec)}
+${insight('','Meilleur partenaire',partner,o=>`${o.V} V · ${o.N} N · ${o.D} D ensemble sur ${o.played} matchs`)}
+</div>
+${rows.length?`<table><thead><tr><th>Face à</th><th>Matchs</th><th>V</th><th>N</th><th>D</th></tr></thead><tbody>${rows.map(o=>`<tr><td><strong>${esc(playerName(o.id))}</strong></td><td>${o.played}</td><td>${o.V}</td><td>${o.N}</td><td>${o.D}</td></tr>`).join('')}</tbody></table>`:'<div class="empty">Aucun match contre un autre joueur pour le moment.</div>'}`;
+document.getElementById('vsSelect').onchange=e=>{vsPlayer=e.target.value;renderVs();};
+}
+
+function renderStats(){
+let rows=data.players.map(p=>({p,s:statsFor(p.id)})).sort((a,b)=>(b.s.played>0)-(a.s.played>0)||pct(b.s.wins,b.s.played)-pct(a.s.wins,a.s.played)||b.s.played-a.s.played);
+document.getElementById('formBox').innerHTML=rows.length?`<table><thead><tr><th>Nom</th><th>% vict.</th><th>Buts/match</th><th>Forme</th></tr></thead><tbody>${rows.map(x=>{
+let f=formOf(x.p.id);
+return `<tr><td><strong>${esc(x.p.name)}</strong></td><td class="num">${x.s.played?pct(x.s.wins,x.s.played)+'%':'–'}</td><td class="num">${x.s.played?(x.s.goals/x.s.played).toFixed(1).replace('.',','):'–'}</td><td>${f.length?`<span class="dots">${f.map(r=>`<i class="${r}"></i>`).join('')}</span>`:'–'}</td></tr>`;
+}).join('')}</tbody></table><p class="hint" style="margin:10px 0 0">Forme : tes 5 derniers matchs, du plus ancien au plus récent.</p>`:'<div class="empty">Ajoute des joueurs pour voir leurs stats.</div>';
+
+let duos=computeDuos();
+let best=duos.filter(d=>d.V>0).sort((x,y)=>pct(y.V,y.played)-pct(x.V,x.played)||y.played-x.played).slice(0,5);
+let worst=duos.filter(d=>d.D>0).sort((x,y)=>pct(x.V,x.played)-pct(y.V,y.played)||y.played-x.played).slice(0,3);
+document.getElementById('duoBest').innerHTML=best.map(duoRow).join('')||'<div class="empty">Il faut au moins 2 matchs joués ensemble pour former un duo.</div>';
+document.getElementById('duoWorst').innerHTML=worst.map(duoRow).join('')||'<div class="empty">Aucun duo en difficulté pour le moment.</div>';
+
+renderVs();
+
+let ms=data.matches;
+if(!ms.length){
+document.getElementById('recordsBox').innerHTML='<div class="empty">Les records apparaîtront après ton premier match.</div>';
+}else{
+let big=ms.reduce((b,m)=>Math.abs(m.scoreA-m.scoreB)>(b?Math.abs(b.scoreA-b.scoreB):0)?m:b,null);
+let most=ms.reduce((b,m)=>(!b||m.events.length>b.events.length)?m:b,null);
+let best1=null;
+ms.forEach(m=>{
+let c={};
+m.events.forEach(e=>c[e.scorer]=(c[e.scorer]||0)+1);
+Object.entries(c).forEach(([id,n])=>{if(!best1||n>best1.n)best1={id,n,m};});
+});
+let r=[];
+if(big)r.push(`<div class="player"><div><strong>Plus large victoire</strong><div class="small">${esc(fmtDate(big.date))}</div></div><span class="pill">${big.scoreA} – ${big.scoreB}</span></div>`);
+r.push(`<div class="player"><div><strong>Match le plus prolifique</strong><div class="small">${esc(fmtDate(most.date))}</div></div><span class="pill">${most.events.length} buts</span></div>`);
+if(best1)r.push(`<div class="player"><div><strong>Plus de buts en un match</strong><div class="small">${esc(playerName(best1.id))} · ${esc(fmtDate(best1.m.date))}</div></div><span class="pill">${best1.n} buts</span></div>`);
+document.getElementById('recordsBox').innerHTML=r.join('');
+}
+}
+
+/* ---------- Affichage global ---------- */
 function renderAll(){
 renderPlayers();
 let played=data.matches.length;
 let goals=data.matches.reduce((n,m)=>n+m.events.length,0);
 document.getElementById('dashboardStats').innerHTML=`<div class="stat"><strong>${played}</strong><span>Matchs</span></div><div class="stat"><strong>${goals}</strong><span>Buts</span></div><div class="stat"><strong>${data.players.length}</strong><span>Joueurs</span></div>`;
 document.getElementById('matchCount').textContent=played+' enregistré(s)';
-document.getElementById('recentMatches').innerHTML=data.matches.slice(0,4).map(m=>matchHTML(m)).join('')||'<div class="empty">Aucun match enregistré.</div>';
+document.getElementById('recentMatches').innerHTML=data.matches.slice(0,4).map(m=>matchHTML(m,false)).join('')||'<div class="empty">Aucun match enregistré.</div>';
 
 let sorted=[...data.players].map(p=>({p,s:statsFor(p.id)})).sort((a,b)=>b.s.goals-a.s.goals);
 document.getElementById('topScorers').innerHTML=sorted.slice(0,5).map((x,i)=>`<div class="player"><strong>${i+1}. ${esc(x.p.name)}</strong><span class="pill">${x.s.goals} but(s)</span></div>`).join('')||'<div class="empty">Ajoute des joueurs pour voir le classement.</div>';
 
 let ranked=[...data.players].map(p=>({p,s:statsFor(p.id)})).sort((a,b)=>b.s.wins-a.s.wins||b.s.goals-a.s.goals);
-document.getElementById('rankingList').innerHTML=ranked.length?`<table><thead><tr><th>Nom</th><th>Matchs</th><th>Buts</th><th>Vict.</th><th>Nul</th><th>Déf.</th></tr></thead><tbody>${ranked.map(x=>`<tr><td><strong>${esc(x.p.name)}</strong></td><td>${x.s.played}</td><td>${x.s.goals}</td><td>${x.s.wins}</td><td>${x.s.draws}</td><td>${x.s.losses}</td></tr>`).join('')}</tbody></table>`:'<div class="empty">Aucun joueur enregistré.</div>';
+document.getElementById('rankingList').innerHTML=ranked.length?`<table><thead><tr><th>Nom</th><th>Matchs</th><th>Buts</th><th>Vict.</th><th>Nul</th><th>Déf.</th></tr></thead><tbody>${ranked.map(x=>`<tr><td><strong>${esc(x.p.name)}</strong></td><td class="num">${x.s.played}</td><td class="num">${x.s.goals}</td><td class="num">${x.s.wins}</td><td class="num">${x.s.draws}</td><td class="num">${x.s.losses}</td></tr>`).join('')}</tbody></table>`:'<div class="empty">Aucun joueur enregistré.</div>';
 
-document.getElementById('historyList').innerHTML=data.matches.map(m=>matchHTML(m,true)).join('')||'<div class="empty">Tes matchs terminés apparaîtront ici.</div>';
+document.getElementById('historyList').innerHTML=data.matches.map(m=>matchHTML(m,true)).join('')||'<div class="card"><div class="empty">Tes matchs terminés apparaîtront ici.</div></div>';
 document.querySelectorAll('[data-delmatch]').forEach(b=>b.onclick=()=>{
 if(confirm('Supprimer ce match ? Les statistiques des joueurs seront recalculées.')){
 data.matches=data.matches.filter(m=>String(m.id)!==b.dataset.delmatch);
 save();
 }
 });
+
+renderStats();
 }
 
 renderAll();
