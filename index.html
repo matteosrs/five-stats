@@ -61,6 +61,11 @@ label{font-size:13px;font-weight:700;display:block;margin-top:8px}
 .section{display:none}
 .section.active{display:block}
 .notice{background:#fff8e6;border:1px solid #f1dfaa;border-radius:12px;padding:12px;font-size:12px;color:#765a16;margin-bottom:13px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{font-size:11px;color:var(--muted);text-align:center;padding:8px 4px;border-bottom:2px solid var(--line)}
+td{text-align:center;padding:11px 4px;border-bottom:1px solid var(--line)}
+th:first-child,td:first-child{text-align:left}
+tr:last-child td{border-bottom:0}
 @media(min-width:600px){main{padding-top:22px}.grid{gap:12px}}
 </style>
 </head>
@@ -313,8 +318,8 @@ function resultText(m){
 return m.scoreA===m.scoreB?'Match nul':m.scoreA>m.scoreB?'Victoire équipe A':'Victoire équipe B';
 }
 
-function matchHTML(m){
-return `<div class="player"><div><strong>${m.scoreA} – ${m.scoreB}</strong><div class="small">${esc(m.date)} · ${resultText(m)}</div><div class="small">${m.events.length} but(s)</div></div></div>`;
+function matchHTML(m,del){
+return `<div class="player"><div><strong>${m.scoreA} – ${m.scoreB}</strong><div class="small">${esc(m.date)} · ${resultText(m)}</div><div class="small">${m.events.length} but(s)</div></div>${del?`<button class="danger" data-delmatch="${m.id}" style="padding:8px 10px">Supprimer</button>`:''}</div>`;
 }
 
 function renderAll(){
@@ -323,13 +328,19 @@ let played=data.matches.length;
 let goals=data.matches.reduce((n,m)=>n+m.events.length,0);
 document.getElementById('dashboardStats').innerHTML=`<div class="stat"><strong>${played}</strong><span>Matchs</span></div><div class="stat"><strong>${goals}</strong><span>Buts</span></div><div class="stat"><strong>${data.players.length}</strong><span>Joueurs</span></div>`;
 document.getElementById('matchCount').textContent=played+' enregistré(s)';
-document.getElementById('recentMatches').innerHTML=data.matches.slice(0,4).map(matchHTML).join('')||'<div class="empty">Aucun match enregistré.</div>';
+document.getElementById('recentMatches').innerHTML=data.matches.slice(0,4).map(m=>matchHTML(m)).join('')||'<div class="empty">Aucun match enregistré.</div>';
 let sorted=[...data.players].map(p=>({p,s:statsFor(p.id)})).sort((a,b)=>b.s.goals-a.s.goals);
 document.getElementById('topScorers').innerHTML=sorted.slice(0,5).map((x,i)=>`<div class="player"><strong>${i+1}. ${esc(x.p.name)}</strong><span class="pill">${x.s.goals} but(s)</span></div>`).join('')||'<div class="empty">Ajoute des joueurs pour voir le classement.</div>';
 let ranked=[...data.players].map(p=>({p,s:statsFor(p.id)})).sort((a,b)=>b.s.wins-a.s.wins||b.s.goals-a.s.goals);
-document.getElementById('rankingList').innerHTML=ranked.map((x,i)=>`<div class="player"><div><strong>${i+1}. ${esc(x.p.name)}</strong><div class="small">${x.s.played} matchs · ${x.s.wins} V · ${x.s.draws} N · ${x.s.losses} D</div></div><span class="pill">${x.s.goals} ⚽</span></div>`).join('')||'<div class="empty">Aucun joueur enregistré.</div>';
-document.getElementById('historyList').innerHTML=data.matches.map(matchHTML).join('')||'<div class="empty">Tes matchs terminés apparaîtront ici.</div>';
+document.getElementById('rankingList').innerHTML=ranked.length?`<table><thead><tr><th>Nom</th><th>Matchs</th><th>Buts</th><th>Vict.</th><th>Nul</th><th>Déf.</th></tr></thead><tbody>${ranked.map(x=>`<tr><td><strong>${esc(x.p.name)}</strong></td><td>${x.s.played}</td><td>${x.s.goals}</td><td>${x.s.wins}</td><td>${x.s.draws}</td><td>${x.s.losses}</td></tr>`).join('')}</tbody></table>`:'<div class="empty">Aucun joueur enregistré.</div>';
+document.getElementById('historyList').innerHTML=data.matches.map(m=>matchHTML(m,true)).join('')||'<div class="empty">Tes matchs terminés apparaîtront ici.</div>';
+document.querySelectorAll('[data-delmatch]').forEach(b=>b.onclick=()=>{
+if(confirm('Supprimer ce match ? Les statistiques des joueurs seront recalculées.')){
+data.matches=data.matches.filter(m=>String(m.id)!==b.dataset.delmatch);
+save();
 }
+});
+
 
 renderAll();
 </script>
