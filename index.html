@@ -21,8 +21,6 @@ header{background:var(--s1);border-bottom:1px solid var(--line);padding:calc(20p
 .brand span{color:var(--amber)}
 .by{font-size:12px;font-weight:600;color:var(--amber);margin-top:5px;letter-spacing:.3px}
 .sub{font-size:12px;color:var(--muted);margin-top:6px}
-th.sorted,td.sorted{color:var(--amber)}
-td.sorted{background:rgba(245,185,66,.06)}
 header svg{width:84px;height:56px;color:var(--amber);opacity:.45;flex:none}
 main{max-width:680px;margin:0 auto;padding:16px}
 nav{position:fixed;bottom:0;left:0;right:0;background:var(--s1);border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:8px 2px calc(8px + env(safe-area-inset-bottom));z-index:5}
@@ -56,7 +54,7 @@ label{font-size:13px;font-weight:600;display:block;margin-top:8px}
 .pill{font-size:12px;background:rgba(245,185,66,.14);color:var(--amber);padding:5px 10px;border-radius:30px;font-weight:700;white-space:nowrap}
 .empty{text-align:center;padding:24px 10px;color:var(--muted);font-size:14px}
 .teamGrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.team{border:1px solid var(--line);border-radius:14px;padding:12px}
+.team{border:1px solid var(--line);border-radius:14px;padding:12px;min-width:0}
 .team.a{background:rgba(255,143,90,.07);border-color:rgba(255,143,90,.28)}
 .team.b{background:rgba(88,183,242,.07);border-color:rgba(88,183,242,.28)}
 .team h3{margin:0 0 8px;font-size:14px;display:flex;align-items:center;gap:7px}
@@ -89,6 +87,8 @@ th{font-size:11px;font-weight:600;color:var(--muted);text-align:center;padding:8
 td{text-align:center;padding:12px 4px;border-bottom:1px solid var(--line)}
 th:first-child,td:first-child{text-align:left}
 tr:last-child td{border-bottom:0}
+th.sorted,td.sorted{color:var(--amber)}
+td.sorted{background:rgba(245,185,66,.06)}
 .num{font-family:var(--num);font-size:16px;font-weight:700}
 .mrow{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 0;border-bottom:1px solid var(--line)}
 .mrow:last-child{border:0}
@@ -99,11 +99,12 @@ tr:last-child td{border-bottom:0}
 .mscore .sep{color:var(--muted);font-size:34px}
 .mscore .a{color:var(--a)}
 .mscore .b{color:var(--b)}
-.pl{display:flex;justify-content:space-between;gap:6px;font-size:13px;padding:5px 0}
+.pl{display:flex;justify-content:space-between;align-items:center;gap:6px;font-size:13px;padding:5px 0}
 .pl .g{font-weight:800;white-space:nowrap}
 .team.a .pl .g{color:var(--a)}
 .team.b .pl .g{color:var(--b)}
-.win{color:var(--win)}
+.actions{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:14px}
+.actions button{padding:11px 6px;font-size:13px}
 .insights{display:grid;gap:10px;margin:14px 0}
 .insight{background:var(--s2);border-radius:14px;padding:13px 14px;border-left:3px solid var(--amber)}
 .insight.bad{border-left-color:var(--loss)}
@@ -115,6 +116,26 @@ tr:last-child td{border-bottom:0}
 .dots .N{background:var(--draw)}
 .dots .D{background:var(--loss)}
 .hint{font-size:12px;color:var(--muted);margin:-4px 0 10px}
+.seg{display:flex;background:var(--s2);border:1px solid var(--line);border-radius:12px;padding:3px;gap:3px;margin-bottom:8px}
+.seg button{flex:1;border:0;background:none;color:var(--muted);padding:9px 4px;border-radius:9px;font-size:13px;font-weight:600}
+.seg button.on{background:var(--amber);color:#1a1305}
+.segcap{font-size:12px;color:var(--muted);margin:0 0 12px}
+.link{cursor:pointer}
+.link strong::after,tr[data-pid] td:first-child strong::after{content:" ›";color:var(--muted);font-weight:400}
+tr[data-pid]{cursor:pointer}
+.res{display:inline-flex;width:26px;height:26px;border-radius:50%;align-items:center;justify-content:center;font-size:12px;font-weight:800;color:#0d1216}
+.res.V{background:var(--win)}
+.res.N{background:var(--draw)}
+.res.D{background:var(--loss)}
+.step{display:inline-flex;align-items:center;gap:8px}
+.step button{width:32px;height:32px;border:0;border-radius:9px;background:var(--s2);color:var(--text);font-size:18px;font-weight:700;padding:0}
+.step b{min-width:16px;text-align:center}
+.modal{position:fixed;inset:0;background:rgba(5,8,10,.72);z-index:20;display:flex;align-items:flex-end;justify-content:center}
+.sheet{background:var(--bg);border:1px solid var(--line);border-radius:22px 22px 0 0;width:100%;max-width:680px;max-height:92vh;max-height:92dvh;overflow:auto;-webkit-overflow-scrolling:touch;padding:0 16px calc(28px + env(safe-area-inset-bottom))}
+.sheethead{display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;background:var(--bg);padding:14px 0 12px;z-index:2;font-family:var(--num);font-size:24px;font-weight:800}
+.stat6{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+.chip{display:inline-block;background:rgba(245,185,66,.12);color:var(--amber);border-radius:30px;padding:5px 10px;font-size:12px;font-weight:700;margin:0 6px 6px 0}
+.sec-title{font-size:13px;font-weight:700;margin:18px 0 8px;color:var(--muted)}
 @media(min-width:600px){main{padding-top:22px}}
 </style>
 </head>
@@ -132,6 +153,7 @@ tr:last-child td{border-bottom:0}
 <main>
 
 <section id="home" class="section active">
+<div id="backupBanner" style="margin-top:6px"></div>
 <h1>Tableau de bord</h1>
 <div class="grid" id="dashboardStats"></div>
 <div class="card">
@@ -156,11 +178,13 @@ tr:last-child td{border-bottom:0}
 </div>
 <div class="card">
 <div class="row"><h2>Liste des joueurs</h2><span class="small" id="playerCount"></span></div>
+<p class="hint">Touche un nom pour ouvrir sa fiche.</p>
 <div id="playerList"></div>
 </div>
-<div class="card">
+<div class="card" id="backupCard">
 <h2>Sauvegarde</h2>
 <p class="hint">Exporte tes données pour les garder en sécurité ou les transférer sur un autre téléphone.</p>
+<div class="small" id="lastBackupInfo" style="margin-bottom:12px"></div>
 <button class="primary" id="exportBtn" style="width:100%">Exporter mes données</button>
 <button class="secondary" id="copyBtn" style="width:100%;margin-top:8px">Copier la sauvegarde</button>
 <label for="importFile" style="margin-top:18px">Importer une sauvegarde (fichier)</label>
@@ -204,6 +228,7 @@ tr:last-child td{border-bottom:0}
 
 <section id="ranking" class="section">
 <h1>Classement</h1>
+<div data-seg></div>
 <div class="card">
 <h2>Statistiques des joueurs</h2>
 <label for="rankSort" style="margin-top:0">Trier par</label>
@@ -220,6 +245,7 @@ tr:last-child td{border-bottom:0}
 
 <section id="stats" class="section">
 <h1>Analyses</h1>
+<div data-seg></div>
 
 <div class="card">
 <h2>Forme et efficacité</h2>
@@ -227,9 +253,25 @@ tr:last-child td{border-bottom:0}
 </div>
 
 <div class="card">
+<h2>Séries</h2>
+<div id="streakBox"></div>
+</div>
+
+<div class="card">
+<h2>Trophées</h2>
+<div id="trophyBox"></div>
+</div>
+
+<div class="card">
 <h2>Duos qui gagnent ensemble</h2>
 <p class="hint">Duos de coéquipiers avec au moins 2 matchs joués ensemble.</p>
 <div id="duoBest"></div>
+</div>
+
+<div class="card">
+<h2>Les 5 gagnants</h2>
+<p class="hint">Les groupes de 5 joueurs qui gagnent le plus quand ils sont dans la même équipe (2 matchs minimum).</p>
+<div id="fiveBox"></div>
 </div>
 
 <div class="card">
@@ -252,6 +294,7 @@ tr:last-child td{border-bottom:0}
 <section id="history" class="section">
 <h1>Historique</h1>
 <div id="historyList"></div>
+<div id="trashBox"></div>
 </section>
 
 </main>
@@ -265,19 +308,28 @@ tr:last-child td{border-bottom:0}
 <button data-page="history"><b>◷</b>Historique</button>
 </nav>
 
+<div class="modal hidden" id="modal">
+<div class="sheet" id="sheet">
+<div class="sheethead"><span id="sheetTitle"></span><button class="secondary" id="modalClose" style="padding:8px 14px;font-family:-apple-system,sans-serif;font-size:14px">Fermer</button></div>
+<div id="modalBody"></div>
+</div>
+</div>
+
 <script>
 const KEY='fiveStatsDataV1';
 const LIVE='fiveStatsLiveV1';
-let data=loadData(), current=null, vsPlayer='', rankSort='wins';
-document.addEventListener('DOMContentLoaded',()=>{
-document.getElementById('rankSort').onchange=e=>{rankSort=e.target.value;renderAll();};
-});
+const LASTB='fiveStatsLastBackup';
+let data=loadData(), current=null, vsPlayer='', rankSort='wins', period='all', edit=null, imgUrl=null, dismissedBanner=false;
 
 function loadData(){
 try{
 let d=JSON.parse(localStorage.getItem(KEY));
-return d&&Array.isArray(d.players)&&Array.isArray(d.matches)?d:{players:[],matches:[]};
-}catch(e){return {players:[],matches:[]}}
+if(d&&Array.isArray(d.players)&&Array.isArray(d.matches)){
+if(!Array.isArray(d.trash))d.trash=[];
+return d;
+}
+}catch(e){}
+return {players:[],matches:[],trash:[]};
 }
 
 function save(){
@@ -306,18 +358,21 @@ return (m.scoreA>m.scoreB?'A':'B')===side?'V':'D';
 }
 function pct(w,n){return n?Math.round(w/n*100):0}
 function fmtDate(s){
-let d=new Date(s+'T12:00:00');
-if(isNaN(d))return s;
+let d=new Date((s||'')+'T12:00:00');
+if(isNaN(d))return s||'Date inconnue';
 return d.toLocaleDateString('fr-FR',{weekday:'short',day:'numeric',month:'long',year:'numeric'});
 }
+function goalsOf(m,id){return m.events.filter(e=>e.scorer===id).length}
+function daysSince(iso){return (Date.now()-new Date(iso).getTime())/86400000}
 
-function statsFor(id){
+function statsFor(id,list){
+list=list||data.matches;
 let s={played:0,wins:0,draws:0,losses:0,goals:0};
-data.matches.forEach(m=>{
+list.forEach(m=>{
 let side=sideOf(m,id);
 if(!side)return;
 s.played++;
-s.goals+=m.events.filter(e=>e.scorer===id).length;
+s.goals+=goalsOf(m,id);
 let r=resultFor(m,side);
 if(r==='N')s.draws++;
 else if(r==='V')s.wins++;
@@ -326,13 +381,53 @@ else s.losses++;
 return s;
 }
 
-function formOf(id){
+function resultsOf(id,list){
 let res=[];
-[...data.matches].reverse().forEach(m=>{
+[...list].reverse().forEach(m=>{
 let s=sideOf(m,id);
 if(s)res.push(resultFor(m,s));
 });
-return res.slice(-5);
+return res;
+}
+
+function formOf(id,list){return resultsOf(id,list||data.matches).slice(-5)}
+
+function streaksFor(id,list){
+let bw=0,bl=0,cw=0,cl=0;
+resultsOf(id,list).forEach(x=>{
+if(x==='V'){cw++;cl=0}
+else if(x==='D'){cl++;cw=0}
+else{cw=0;cl=0}
+bw=Math.max(bw,cw);bl=Math.max(bl,cl);
+});
+return {bestW:bw,bestL:bl,curW:cw,curL:cl};
+}
+
+/* ---------- Période ---------- */
+function seasonStart(){
+let n=new Date();
+return n.getMonth()>=8?n.getFullYear():n.getFullYear()-1;
+}
+
+function filtered(){
+if(period==='all')return data.matches;
+let n=new Date();
+if(period==='month'){
+let p=n.getFullYear()+'-'+String(n.getMonth()+1).padStart(2,'0');
+return data.matches.filter(m=>(m.date||'').startsWith(p));
+}
+let y=seasonStart(),a=y+'-09-01',b=(y+1)+'-09-01';
+return data.matches.filter(m=>(m.date||'')>=a&&(m.date||'')<b);
+}
+
+function renderPeriodBars(){
+let cap='';
+if(period==='season'){let y=seasonStart();cap=`Saison ${y}-${String(y+1).slice(2)} · du 1er septembre au 31 août`}
+else if(period==='month')cap=new Date().toLocaleDateString('fr-FR',{month:'long',year:'numeric'});
+document.querySelectorAll('[data-seg]').forEach(el=>{
+el.innerHTML=`<div class="seg">${[['all','Tout'],['month','Ce mois-ci'],['season','Cette saison']].map(([k,l])=>`<button data-period="${k}" class="${k===period?'on':''}">${l}</button>`).join('')}</div>${cap?`<div class="segcap">${esc(cap)}</div>`:'<div style="height:6px"></div>'}`;
+el.querySelectorAll('button').forEach(b=>b.onclick=()=>{period=b.dataset.period;renderAll();});
+});
 }
 
 /* ---------- Navigation ---------- */
@@ -344,6 +439,32 @@ renderAll();
 window.scrollTo(0,0);
 }
 document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
+
+/* ---------- Fenêtres (modal) ---------- */
+function openModal(title,html){
+document.getElementById('sheetTitle').textContent=title;
+document.getElementById('modalBody').innerHTML=html;
+document.getElementById('modal').classList.remove('hidden');
+document.getElementById('sheet').scrollTop=0;
+}
+function setModalBody(html){
+let sh=document.getElementById('sheet'),st=sh.scrollTop;
+document.getElementById('modalBody').innerHTML=html;
+sh.scrollTop=st;
+}
+function closeModal(){
+document.getElementById('modal').classList.add('hidden');
+document.getElementById('modalBody').innerHTML='';
+edit=null;
+if(imgUrl){URL.revokeObjectURL(imgUrl);imgUrl=null}
+}
+document.getElementById('modalClose').onclick=closeModal;
+document.getElementById('modal').addEventListener('click',e=>{if(e.target.id==='modal')closeModal()});
+
+document.addEventListener('click',e=>{
+let t=e.target.closest('[data-pid]');
+if(t&&!e.target.closest('button'))openPlayer(t.dataset.pid);
+});
 
 /* ---------- Joueurs ---------- */
 document.getElementById('playerForm').addEventListener('submit',e=>{
@@ -368,8 +489,22 @@ return;
 }
 el.innerHTML=data.players.map(p=>{
 let s=statsFor(p.id);
-return `<div class="player"><div><strong>${esc(p.name)}</strong><div class="small">${s.played} match(s) · ${s.goals} but(s)</div></div><button class="danger" data-delete="${p.id}" style="padding:8px 10px">Supprimer</button></div>`;
+return `<div class="player"><div class="link" data-pid="${p.id}"><strong>${esc(p.name)}</strong><div class="small">${s.played} match(s) · ${s.goals} but(s)</div></div><div style="display:flex;gap:6px"><button class="secondary" data-rename="${p.id}" style="padding:8px 10px;font-size:13px">Renommer</button><button class="danger" data-delete="${p.id}" style="padding:8px 10px;font-size:13px">Supprimer</button></div></div>`;
 }).join('');
+el.querySelectorAll('[data-rename]').forEach(b=>b.onclick=()=>{
+let p=data.players.find(x=>x.id===b.dataset.rename);
+if(!p)return;
+let n=prompt('Nouveau nom du joueur :',p.name);
+if(n===null)return;
+n=n.trim();
+if(!n)return;
+if(data.players.some(x=>x.id!==p.id&&x.name.toLowerCase()===n.toLowerCase())){
+alert('Ce nom est déjà utilisé.');
+return;
+}
+p.name=n.slice(0,30);
+save();
+});
 el.querySelectorAll('[data-delete]').forEach(b=>b.onclick=()=>{
 if(confirm('Supprimer ce joueur ? Ses anciens matchs conserveront une mention de joueur supprimé.')){
 data.players=data.players.filter(p=>p.id!==b.dataset.delete);
@@ -482,7 +617,7 @@ showLive(false);
 renderTeamChoices();
 };
 
-/* ---------- Matchs (accueil + historique) ---------- */
+/* ---------- Affichage des matchs ---------- */
 function resultText(m){
 return m.scoreA===m.scoreB?'Match nul':m.scoreA>m.scoreB?'Victoire équipe A':'Victoire équipe B';
 }
@@ -490,7 +625,7 @@ return m.scoreA===m.scoreB?'Match nul':m.scoreA>m.scoreB?'Victoire équipe A':'V
 function teamLines(m,side){
 let ids=side==='A'?m.teamA:m.teamB;
 return ids.map(id=>{
-let n=m.events.filter(e=>e.scorer===id).length;
+let n=goalsOf(m,id);
 return `<div class="pl"><span>${esc(playerName(id))}</span>${n?`<span class="g">⚽ ${n}</span>`:''}</div>`;
 }).join('');
 }
@@ -499,35 +634,264 @@ function matchHTML(m,full){
 if(!full){
 return `<div class="mrow"><div><div class="mdate">${esc(fmtDate(m.date))}</div><div class="small">${resultText(m)} · ${m.events.length} but(s)</div></div><div class="mini"><span style="color:var(--a)">${m.scoreA}</span> – <span style="color:var(--b)">${m.scoreB}</span></div></div>`;
 }
-return `<div class="card"><div class="mhead"><div><div class="mdate">${esc(fmtDate(m.date))}</div><div class="small">${resultText(m)} · ${m.events.length} but(s)</div></div><button class="danger" data-delmatch="${m.id}" style="padding:8px 10px">Supprimer</button></div>
+return `<div class="card"><div class="mhead"><div><div class="mdate">${esc(fmtDate(m.date))}</div><div class="small">${resultText(m)} · ${m.events.length} but(s)</div></div></div>
 <div class="mscore"><span class="a">${m.scoreA}</span><span class="sep">–</span><span class="b">${m.scoreB}</span></div>
-<div class="teamGrid"><div class="team a"><h3><i class="dot"></i>Équipe A</h3>${teamLines(m,'A')}</div><div class="team b"><h3><i class="dot"></i>Équipe B</h3>${teamLines(m,'B')}</div></div></div>`;
+<div class="teamGrid"><div class="team a"><h3><i class="dot"></i>Équipe A</h3>${teamLines(m,'A')}</div><div class="team b"><h3><i class="dot"></i>Équipe B</h3>${teamLines(m,'B')}</div></div>
+<div class="actions"><button class="secondary" data-share="${m.id}">Partager</button><button class="secondary" data-edit="${m.id}">Modifier</button><button class="danger" data-delmatch="${m.id}">Supprimer</button></div></div>`;
 }
 
-/* ---------- Analyses ---------- */
-function computeDuos(){
+/* ---------- Corbeille ---------- */
+function deleteMatch(id){
+let m=data.matches.find(x=>String(x.id)===String(id));
+if(!m)return;
+if(!confirm('Supprimer ce match ? Il ira dans la corbeille et tu pourras le restaurer.'))return;
+data.trash.unshift({match:m,deletedAt:new Date().toISOString()});
+data.matches=data.matches.filter(x=>String(x.id)!==String(id));
+save();
+}
+
+function renderTrash(){
+let el=document.getElementById('trashBox');
+if(!data.trash.length){el.innerHTML='';return}
+el.innerHTML=`<div class="card"><div class="row"><h2>Corbeille</h2><span class="small">${data.trash.length} match(s)</span></div>
+${data.trash.map(t=>`<div class="mrow"><div><div class="mdate">${esc(fmtDate(t.match.date))}</div><div class="small">${t.match.scoreA} – ${t.match.scoreB} · supprimé le ${new Date(t.deletedAt).toLocaleDateString('fr-FR')}</div></div><div style="display:flex;gap:6px"><button class="secondary" data-restore="${t.match.id}" style="padding:8px 10px;font-size:13px">Restaurer</button><button class="danger" data-purge="${t.match.id}" style="padding:8px 10px;font-size:13px">✕</button></div></div>`).join('')}
+<button class="danger" id="emptyTrash" style="width:100%;margin-top:12px">Vider la corbeille</button></div>`;
+el.querySelectorAll('[data-restore]').forEach(b=>b.onclick=()=>{
+let t=data.trash.find(x=>String(x.match.id)===b.dataset.restore);
+if(!t)return;
+data.matches.push(t.match);
+data.matches.sort((x,y)=>y.id-x.id);
+data.trash=data.trash.filter(x=>x!==t);
+save();
+});
+el.querySelectorAll('[data-purge]').forEach(b=>b.onclick=()=>{
+if(!confirm('Supprimer définitivement ce match ?'))return;
+data.trash=data.trash.filter(x=>String(x.match.id)!==b.dataset.purge);
+save();
+});
+document.getElementById('emptyTrash').onclick=()=>{
+if(!confirm('Vider la corbeille ? Cette action est définitive.'))return;
+data.trash=[];
+save();
+};
+}
+
+/* ---------- Modifier un match ---------- */
+function openEdit(id){
+let m=data.matches.find(x=>String(x.id)===String(id));
+if(!m)return;
+let counts={};
+m.events.forEach(e=>counts[e.scorer]=(counts[e.scorer]||0)+1);
+edit={id:m.id,date:m.date||'',teamA:[...m.teamA],teamB:[...m.teamB],counts,orig:m.events.map(e=>({...e}))};
+openModal('Modifier le match','');
+renderEdit();
+}
+
+function renderEdit(){
+if(!edit)return;
+let di=document.getElementById('editDate');
+if(di)edit.date=di.value;
+let ids=[...new Set([...data.players.map(p=>p.id),...edit.teamA,...edit.teamB])];
+let chk=(side,arr)=>ids.map(id=>`<label class="check"><input type="checkbox" data-eteam="${side}" value="${id}" ${arr.includes(id)?'checked':''}> ${esc(playerName(id))}</label>`).join('');
+let steps=arr=>arr.map(id=>`<div class="pl"><span>${esc(playerName(id))}</span><span class="step"><button data-emin="${id}">−</button><b>${edit.counts[id]||0}</b><button data-eplus="${id}">+</button></span></div>`).join('')||'<div class="small">Aucun joueur</div>';
+setModalBody(`<label for="editDate" style="margin-top:0">Date du match</label>
+<input id="editDate" type="date" value="${esc(edit.date)}">
+<div class="sec-title">Compositions</div>
+<div class="teamGrid">
+<div class="team a"><h3><i class="dot"></i>Équipe A</h3>${chk('A',edit.teamA)}</div>
+<div class="team b"><h3><i class="dot"></i>Équipe B</h3>${chk('B',edit.teamB)}</div>
+</div>
+<div class="sec-title">Buts par joueur</div>
+<div class="teamGrid">
+<div class="team a"><h3><i class="dot"></i>Équipe A</h3>${steps(edit.teamA)}</div>
+<div class="team b"><h3><i class="dot"></i>Équipe B</h3>${steps(edit.teamB)}</div>
+</div>
+<button class="primary" id="editSave" style="width:100%;margin-top:16px">Enregistrer les modifications</button>
+<button class="secondary" id="editCancel" style="width:100%;margin-top:8px">Annuler</button>`);
+let body=document.getElementById('modalBody');
+body.querySelector('#editDate').onchange=e=>{edit.date=e.target.value};
+body.querySelectorAll('[data-eteam]').forEach(x=>x.onchange=()=>{
+let id=x.value,side=x.dataset.eteam;
+edit.teamA=edit.teamA.filter(i=>i!==id);
+edit.teamB=edit.teamB.filter(i=>i!==id);
+if(x.checked)(side==='A'?edit.teamA:edit.teamB).push(id);
+renderEdit();
+});
+body.querySelectorAll('[data-eplus]').forEach(b=>b.onclick=()=>{
+edit.counts[b.dataset.eplus]=(edit.counts[b.dataset.eplus]||0)+1;
+renderEdit();
+});
+body.querySelectorAll('[data-emin]').forEach(b=>b.onclick=()=>{
+edit.counts[b.dataset.emin]=Math.max(0,(edit.counts[b.dataset.emin]||0)-1);
+renderEdit();
+});
+body.querySelector('#editCancel').onclick=closeModal;
+body.querySelector('#editSave').onclick=saveEdit;
+}
+
+function saveEdit(){
+if(!edit)return;
+if(!edit.teamA.length||!edit.teamB.length){
+alert('Il faut au moins un joueur dans chaque équipe.');
+return;
+}
+let m=data.matches.find(x=>String(x.id)===String(edit.id));
+if(!m){closeModal();return}
+let sideMap={},remaining={};
+edit.teamA.forEach(id=>{sideMap[id]='A';remaining[id]=edit.counts[id]||0});
+edit.teamB.forEach(id=>{sideMap[id]='B';remaining[id]=edit.counts[id]||0});
+let events=[];
+edit.orig.forEach(e=>{
+if(sideMap[e.scorer]&&remaining[e.scorer]>0){
+events.push({side:sideMap[e.scorer],scorer:e.scorer});
+remaining[e.scorer]--;
+}
+});
+Object.keys(remaining).forEach(id=>{
+while(remaining[id]>0){events.push({side:sideMap[id],scorer:id});remaining[id]--}
+});
+m.date=edit.date||m.date;
+m.teamA=[...edit.teamA];
+m.teamB=[...edit.teamB];
+m.events=events;
+m.scoreA=events.filter(e=>e.side==='A').length;
+m.scoreB=events.filter(e=>e.side==='B').length;
+closeModal();
+save();
+}
+
+/* ---------- Image du match ---------- */
+function rr(ctx,x,y,w,h,r){
+ctx.beginPath();
+ctx.moveTo(x+r,y);
+ctx.arcTo(x+w,y,x+w,y+h,r);
+ctx.arcTo(x+w,y+h,x,y+h,r);
+ctx.arcTo(x,y+h,x,y,r);
+ctx.arcTo(x,y,x+w,y,r);
+ctx.closePath();
+}
+
+function fitText(ctx,text,maxW){
+if(ctx.measureText(text).width<=maxW)return text;
+while(text.length>1&&ctx.measureText(text+'…').width>maxW)text=text.slice(0,-1);
+return text+'…';
+}
+
+function drawMatchImage(m){
+const NUM='"Avenir Next Condensed","DIN Condensed","Arial Narrow",sans-serif';
+const SANS='-apple-system,"Helvetica Neue",Arial,sans-serif';
+const W=1080,rows=Math.max(m.teamA.length,m.teamB.length,1),rowH=70,panelTop=700,panelH=120+rows*rowH,H=panelTop+panelH+170;
+let c=document.createElement('canvas');
+c.width=W;c.height=H;
+let x=c.getContext('2d');
+x.fillStyle='#0d1216';x.fillRect(0,0,W,H);
+x.strokeStyle='#26333c';x.lineWidth=4;rr(x,36,36,W-72,H-72,36);x.stroke();
+x.strokeStyle='rgba(245,185,66,.16)';x.lineWidth=6;
+x.beginPath();x.arc(W/2,470,190,0,Math.PI*2);x.stroke();
+
+x.textAlign='left';x.textBaseline='alphabetic';
+x.font='800 72px '+NUM;
+x.fillStyle='#e8eef2';x.fillText('Five ',90,140);
+let fw=x.measureText('Five ').width;
+x.fillStyle='#f5b942';x.fillText('Stats',90+fw,140);
+x.font='600 30px '+SANS;x.fillStyle='#f5b942';x.fillText('By Matteo.S',90,188);
+
+x.textAlign='center';
+let d=fmtDate(m.date);d=d.charAt(0).toUpperCase()+d.slice(1);
+x.font='600 38px '+SANS;x.fillStyle='#8a99a6';x.fillText(d,W/2,300);
+let winner=m.scoreA===m.scoreB?null:(m.scoreA>m.scoreB?'A':'B');
+x.font='700 36px '+SANS;
+x.fillStyle=winner==='A'?'#ff8f5a':winner==='B'?'#58b7f2':'#f5b942';
+x.fillText(winner?'Victoire équipe '+winner:'Match nul',W/2,352);
+
+x.font='800 260px '+NUM;
+x.fillStyle='#ff8f5a';x.fillText(String(m.scoreA),W/2-230,560);
+x.fillStyle='#58b7f2';x.fillText(String(m.scoreB),W/2+230,560);
+x.font='800 120px '+NUM;x.fillStyle='#8a99a6';x.fillText('–',W/2,540);
+
+[['A',70,m.teamA,'255,143,90','#ff8f5a'],['B',560,m.teamB,'88,183,242','#58b7f2']].forEach(([side,px,ids,rgb,col])=>{
+let pw=450;
+x.fillStyle=`rgba(${rgb},.10)`;rr(x,px,panelTop,pw,panelH,28);x.fill();
+x.strokeStyle=`rgba(${rgb},.38)`;x.lineWidth=3;rr(x,px,panelTop,pw,panelH,28);x.stroke();
+x.textAlign='left';x.font='800 46px '+NUM;x.fillStyle=col;
+x.fillText('Équipe '+side,px+34,panelTop+70);
+ids.forEach((id,i)=>{
+let y=panelTop+120+i*rowH+28;
+let n=goalsOf(m,id);
+x.font='700 36px '+SANS;x.fillStyle='#e8eef2';x.textAlign='left';
+x.fillText(fitText(x,playerName(id),n?pw-200:pw-70),px+34,y);
+if(n){
+x.textAlign='right';x.font='800 36px '+SANS;x.fillStyle=col;
+x.fillText('⚽ '+n,px+pw-34,y);
+}
+});
+});
+
+x.textAlign='center';x.font='600 30px '+SANS;x.fillStyle='#8a99a6';
+x.fillText(m.events.length+' but(s) · Five Stats',W/2,H-90);
+return c;
+}
+
+function openShare(id){
+let m=data.matches.find(x=>String(x.id)===String(id));
+if(!m)return;
+let canvas=drawMatchImage(m);
+canvas.toBlob(blob=>{
+if(!blob){alert('Impossible de créer l’image.');return}
+let name='five-stats-'+(m.date||'match')+'.png';
+if(imgUrl)URL.revokeObjectURL(imgUrl);
+imgUrl=URL.createObjectURL(blob);
+let url=imgUrl;
+openModal('Image du match',`<img src="${url}" alt="Image du match" style="width:100%;border-radius:14px;display:block;border:1px solid var(--line)">
+<button class="primary" id="imgShare" style="width:100%;margin-top:14px">Enregistrer / partager l’image</button>
+<p class="hint" style="margin-top:10px">Dans le menu qui s’ouvre, choisis « Enregistrer l’image » pour l’ajouter à tes Photos. Sinon, maintiens ton doigt sur l’image puis choisis « Ajouter aux Photos ».</p>`);
+document.getElementById('imgShare').onclick=async()=>{
+let file=new File([blob],name,{type:'image/png'});
+try{
+if(navigator.canShare&&navigator.canShare({files:[file]})){
+await navigator.share({files:[file],title:'Five Stats'});
+return;
+}
+}catch(e){
+if(e&&e.name==='AbortError')return;
+}
+let a=document.createElement('a');
+a.href=url;a.download=name;
+document.body.appendChild(a);a.click();a.remove();
+};
+},'image/png');
+}
+
+/* ---------- Calculs d'analyse ---------- */
+function combos(arr,k){
+let out=[];
+(function rec(start,cur){
+if(cur.length===k){out.push([...cur]);return}
+for(let i=start;i<arr.length;i++){cur.push(arr[i]);rec(i+1,cur);cur.pop()}
+})(0,[]);
+return out;
+}
+
+function computeGroups(list,size,minPlayed){
 let map={};
-data.matches.forEach(m=>{
+list.forEach(m=>{
 ['A','B'].forEach(side=>{
-let ids=(side==='A'?m.teamA:m.teamB).filter(pExists);
+let ids=(side==='A'?m.teamA:m.teamB).filter(pExists).sort();
+if(ids.length<size)return;
 let r=resultFor(m,side);
-for(let i=0;i<ids.length;i++)for(let j=i+1;j<ids.length;j++){
-let k=ids[i]<ids[j]?ids[i]+'|'+ids[j]:ids[j]+'|'+ids[i];
-let o=map[k]||(map[k]={a:ids[i],b:ids[j],played:0,V:0,N:0,D:0});
+combos(ids,size).forEach(g=>{
+let k=g.join('|');
+let o=map[k]||(map[k]={ids:g,played:0,V:0,N:0,D:0});
 o.played++;o[r]++;
-}
 });
 });
-return Object.values(map).filter(d=>d.played>=2);
+});
+return Object.values(map).filter(g=>g.played>=minPlayed);
 }
 
-function duoRow(d){
-return `<div class="player"><div><strong>${esc(playerName(d.a))} &amp; ${esc(playerName(d.b))}</strong><div class="small">${d.played} matchs · ${d.V} V · ${d.N} N · ${d.D} D</div></div><span class="pill">${pct(d.V,d.played)}%</span></div>`;
-}
-
-function computeVs(p){
+function computeVs(p,list){
 let opp={},mate={};
-data.matches.forEach(m=>{
+list.forEach(m=>{
 let s=sideOf(m,p);
 if(!s)return;
 let r=resultFor(m,s);
@@ -541,99 +905,160 @@ o.played++;o[r]++;
 return {opp:Object.values(opp),mate:Object.values(mate)};
 }
 
+function relations(p,list){
+let {opp,mate}=computeVs(p,list);
+let byDesc=(x,y)=>pct(y.V,y.played)-pct(x.V,x.played)||y.V-x.V||y.played-x.played;
+return {opp,mate,
+nemesis:opp.filter(o=>o.played>=2&&o.D>0).sort((x,y)=>pct(x.V,x.played)-pct(y.V,y.played)||y.D-x.D||y.played-x.played)[0],
+victim:opp.filter(o=>o.played>=2&&o.V>0).sort(byDesc)[0],
+partner:mate.filter(o=>o.played>=2&&o.V>0).sort(byDesc)[0]};
+}
+
+function computeTrophies(list){
+let rows=data.players.map(p=>({p,s:statsFor(p.id,list),st:streaksFor(p.id,list)}));
+let out=[];
+function holder(icon,title,val,min,txt){
+if(!rows.length)return;
+let max=Math.max(...rows.map(val));
+if(max<min)return;
+let hs=rows.filter(r=>val(r)===max);
+out.push({icon,title,ids:hs.map(r=>r.p.id),names:hs.slice(0,3).map(r=>r.p.name).join(' · '),text:txt(max)});
+}
+holder('🎯','Machine à buts',r=>r.s.goals,1,v=>v+' but(s)');
+holder('🛡️','Invincible',r=>r.s.played>=3?pct(r.s.wins,r.s.played):-1,1,v=>v+'% de victoires');
+holder('🔥','Série en feu',r=>r.st.bestW,2,v=>v+' victoires d’affilée');
+holder('🤝','Roi du nul',r=>r.s.draws,1,v=>v+' match(s) nul(s)');
+holder('📅','Le fidèle',r=>r.s.played,1,v=>v+' match(s) joué(s)');
+holder('🧊','Le poissard',r=>r.s.losses,1,v=>v+' défaite(s)');
+let duo=computeGroups(list,2,2).filter(d=>d.V>0).sort((x,y)=>pct(y.V,y.played)-pct(x.V,x.played)||y.played-x.played)[0];
+if(duo)out.push({icon:'👥',title:'Meilleur duo',ids:duo.ids,names:duo.ids.map(playerName).join(' & '),text:pct(duo.V,duo.played)+'% sur '+duo.played+' matchs'});
+let bour=null;
+data.players.forEach(p=>{
+relations(p.id,list).opp.filter(o=>o.played>=2&&o.V>0).forEach(o=>{
+if(!bour||o.V>bour.V||(o.V===bour.V&&pct(o.V,o.played)>pct(bour.V,bour.played)))bour={p:p.id,id:o.id,V:o.V,played:o.played};
+});
+});
+if(bour)out.push({icon:'😈',title:'Le bourreau',ids:[bour.p],names:playerName(bour.p),text:bour.V+' victoire(s) contre '+playerName(bour.id)});
+return out;
+}
+
 function insight(cls,label,o,tail){
 if(!o)return `<div class="insight ${cls}"><div class="small">${label}</div><div class="small" style="margin-top:4px">Pas encore assez de matchs (2 minimum).</div></div>`;
 return `<div class="insight ${cls}"><div class="small">${label}</div><div class="big">${esc(playerName(o.id))}</div><div class="small">${tail(o)}</div></div>`;
 }
 
-function renderVs(){
-let box=document.getElementById('vsBox');
-if(!data.players.length){
-box.innerHTML='<div class="empty">Ajoute des joueurs pour voir les face-à-face.</div>';
-return;
+function groupRow(g){
+return `<div class="player"><div><strong>${g.ids.map(id=>esc(playerName(id))).join(g.ids.length>2?', ':' &amp; ')}</strong><div class="small">${g.played} matchs · ${g.V} V · ${g.N} N · ${g.D} D</div></div><span class="pill">${pct(g.V,g.played)}%</span></div>`;
 }
-if(!pExists(vsPlayer))vsPlayer=data.players[0].id;
-let {opp,mate}=computeVs(vsPlayer);
-let nemesis=opp.filter(o=>o.played>=2&&o.D>0).sort((x,y)=>pct(x.V,x.played)-pct(y.V,y.played)||y.D-x.D||y.played-x.played)[0];
-let victim=opp.filter(o=>o.played>=2&&o.V>0).sort((x,y)=>pct(y.V,y.played)-pct(x.V,x.played)||y.V-x.V||y.played-x.played)[0];
-let partner=mate.filter(o=>o.played>=2&&o.V>0).sort((x,y)=>pct(y.V,y.played)-pct(x.V,x.played)||y.V-x.V||y.played-x.played)[0];
+
+function curText(st){
+return st.curW?`<span style="color:var(--win)">${st.curW} V</span>`:st.curL?`<span style="color:var(--loss)">${st.curL} D</span>`:'–';
+}
+
+/* ---------- Graphique ---------- */
+function chartSVG(vals,cssColor){
+let W=320,H=120,pl=28,pr=10,pt=12,pb=20;
+let n=vals.length,max=Math.max(1,...vals);
+let x=i=>pl+(W-pl-pr)*i/(n-1);
+let y=v=>pt+(H-pt-pb)*(1-v/max);
+let pts=vals.map((v,i)=>x(i).toFixed(1)+','+y(v).toFixed(1)).join(' ');
+let area=`${x(0).toFixed(1)},${y(0).toFixed(1)} ${pts} ${x(n-1).toFixed(1)},${y(0).toFixed(1)}`;
+return `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" style="display:block">
+<line x1="${pl}" y1="${y(0)}" x2="${W-pr}" y2="${y(0)}" style="stroke:var(--line)" stroke-width="1"/>
+<line x1="${pl}" y1="${y(max)}" x2="${W-pr}" y2="${y(max)}" style="stroke:var(--line)" stroke-width="1" stroke-dasharray="3 3"/>
+<text x="${pl-6}" y="${y(max)+4}" text-anchor="end" font-size="10" style="fill:var(--muted)">${max}</text>
+<text x="${pl-6}" y="${y(0)+4}" text-anchor="end" font-size="10" style="fill:var(--muted)">0</text>
+<polygon points="${area}" style="fill:${cssColor}" fill-opacity=".14"/>
+<polyline points="${pts}" fill="none" style="stroke:${cssColor}" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+${vals.map((v,i)=>i?`<circle cx="${x(i).toFixed(1)}" cy="${y(v).toFixed(1)}" r="3" style="fill:${cssColor}"/>`:'').join('')}
+<text x="${x(1)}" y="${H-5}" text-anchor="middle" font-size="10" style="fill:var(--muted)">Match 1</text>
+${n>2?`<text x="${x(n-1)}" y="${H-5}" text-anchor="end" font-size="10" style="fill:var(--muted)">Match ${n-1}</text>`:''}
+</svg>`;
+}
+
+/* ---------- Fiche joueur ---------- */
+function openPlayer(id){
+if(!pExists(id))return;
+let list=data.matches,s=statsFor(id,list),st=streaksFor(id,list),rel=relations(id,list);
+let mine=list.filter(m=>sideOf(m,id)),chrono=[...mine].reverse();
+let cw=0,cg=0,wS=[0],gS=[0];
+chrono.forEach(m=>{
+if(resultFor(m,sideOf(m,id))==='V')cw++;
+cg+=goalsOf(m,id);
+wS.push(cw);gS.push(cg);
+});
+let f=formOf(id,list);
+let trophies=computeTrophies(list).filter(t=>t.ids.includes(id));
 let rec=o=>`${o.V} V · ${o.N} N · ${o.D} D sur ${o.played} matchs`;
-let rows=opp.sort((x,y)=>y.played-x.played);
-box.innerHTML=`<select id="vsSelect">${data.players.map(p=>`<option value="${p.id}" ${p.id===vsPlayer?'selected':''}>${esc(p.name)}</option>`).join('')}</select>
-<div class="insights">
-${insight('bad','Bête noire',nemesis,rec)}
-${insight('good','Victime favorite',victim,rec)}
-${insight('','Meilleur partenaire',partner,o=>`${o.V} V · ${o.N} N · ${o.D} D ensemble sur ${o.played} matchs`)}
+let charts=chrono.length>=2?`<div class="card" style="padding:12px"><div class="small" style="margin-bottom:6px">Victoires cumulées</div>${chartSVG(wS,'var(--win)')}</div>
+<div class="card" style="padding:12px"><div class="small" style="margin-bottom:6px">Buts cumulés</div>${chartSVG(gS,'var(--amber)')}</div>`:'<div class="empty">Les graphiques apparaîtront après 2 matchs joués.</div>';
+openModal(playerName(id),`
+<div class="stat6">
+<div class="stat"><strong>${s.played}</strong><span>Matchs</span></div>
+<div class="stat"><strong>${pct(s.wins,s.played)}%</strong><span>Victoires</span></div>
+<div class="stat"><strong>${s.goals}</strong><span>Buts</span></div>
+<div class="stat"><strong style="color:var(--win)">${s.wins}</strong><span>Victoires</span></div>
+<div class="stat"><strong>${s.draws}</strong><span>Nuls</span></div>
+<div class="stat"><strong style="color:var(--loss)">${s.losses}</strong><span>Défaites</span></div>
 </div>
-${rows.length?`<table><thead><tr><th>Face à</th><th>Matchs</th><th>V</th><th>N</th><th>D</th></tr></thead><tbody>${rows.map(o=>`<tr><td><strong>${esc(playerName(o.id))}</strong></td><td>${o.played}</td><td>${o.V}</td><td>${o.N}</td><td>${o.D}</td></tr>`).join('')}</tbody></table>`:'<div class="empty">Aucun match contre un autre joueur pour le moment.</div>'}`;
-document.getElementById('vsSelect').onchange=e=>{vsPlayer=e.target.value;renderVs();};
-}
-
-function renderStats(){
-let rows=data.players.map(p=>({p,s:statsFor(p.id)})).sort((a,b)=>(b.s.played>0)-(a.s.played>0)||pct(b.s.wins,b.s.played)-pct(a.s.wins,a.s.played)||b.s.played-a.s.played);
-document.getElementById('formBox').innerHTML=rows.length?`<table><thead><tr><th>Nom</th><th>% vict.</th><th>Buts/match</th><th>Forme</th></tr></thead><tbody>${rows.map(x=>{
-let f=formOf(x.p.id);
-return `<tr><td><strong>${esc(x.p.name)}</strong></td><td class="num">${x.s.played?pct(x.s.wins,x.s.played)+'%':'–'}</td><td class="num">${x.s.played?(x.s.goals/x.s.played).toFixed(1).replace('.',','):'–'}</td><td>${f.length?`<span class="dots">${f.map(r=>`<i class="${r}"></i>`).join('')}</span>`:'–'}</td></tr>`;
-}).join('')}</tbody></table><p class="hint" style="margin:10px 0 0">Forme : tes 5 derniers matchs, du plus ancien au plus récent.</p>`:'<div class="empty">Ajoute des joueurs pour voir leurs stats.</div>';
-
-let duos=computeDuos();
-let best=duos.filter(d=>d.V>0).sort((x,y)=>pct(y.V,y.played)-pct(x.V,x.played)||y.played-x.played).slice(0,5);
-let worst=duos.filter(d=>d.D>0).sort((x,y)=>pct(x.V,x.played)-pct(y.V,y.played)||y.played-x.played).slice(0,3);
-document.getElementById('duoBest').innerHTML=best.map(duoRow).join('')||'<div class="empty">Il faut au moins 2 matchs joués ensemble pour former un duo.</div>';
-document.getElementById('duoWorst').innerHTML=worst.map(duoRow).join('')||'<div class="empty">Aucun duo en difficulté pour le moment.</div>';
-
-renderVs();
-
-let ms=data.matches;
-if(!ms.length){
-document.getElementById('recordsBox').innerHTML='<div class="empty">Les records apparaîtront après ton premier match.</div>';
-}else{
-let big=ms.reduce((b,m)=>Math.abs(m.scoreA-m.scoreB)>(b?Math.abs(b.scoreA-b.scoreB):0)?m:b,null);
-let most=ms.reduce((b,m)=>(!b||m.events.length>b.events.length)?m:b,null);
-let best1=null;
-ms.forEach(m=>{
-let c={};
-m.events.forEach(e=>c[e.scorer]=(c[e.scorer]||0)+1);
-Object.entries(c).forEach(([id,n])=>{if(!best1||n>best1.n)best1={id,n,m};});
-});
-let r=[];
-if(big)r.push(`<div class="player"><div><strong>Plus large victoire</strong><div class="small">${esc(fmtDate(big.date))}</div></div><span class="pill">${big.scoreA} – ${big.scoreB}</span></div>`);
-r.push(`<div class="player"><div><strong>Match le plus prolifique</strong><div class="small">${esc(fmtDate(most.date))}</div></div><span class="pill">${most.events.length} buts</span></div>`);
-if(best1)r.push(`<div class="player"><div><strong>Plus de buts en un match</strong><div class="small">${esc(playerName(best1.id))} · ${esc(fmtDate(best1.m.date))}</div></div><span class="pill">${best1.n} buts</span></div>`);
-document.getElementById('recordsBox').innerHTML=r.join('');
-}
-}
-
-/* ---------- Affichage global ---------- */
-function renderAll(){
-renderPlayers();
-let played=data.matches.length;
-let goals=data.matches.reduce((n,m)=>n+m.events.length,0);
-document.getElementById('dashboardStats').innerHTML=`<div class="stat"><strong>${played}</strong><span>Matchs</span></div><div class="stat"><strong>${goals}</strong><span>Buts</span></div><div class="stat"><strong>${data.players.length}</strong><span>Joueurs</span></div>`;
-document.getElementById('matchCount').textContent=played+' enregistré(s)';
-document.getElementById('recentMatches').innerHTML=data.matches.slice(0,4).map(m=>matchHTML(m,false)).join('')||'<div class="empty">Aucun match enregistré.</div>';
-
-let sorted=[...data.players].map(p=>({p,s:statsFor(p.id)})).sort((a,b)=>b.s.goals-a.s.goals);
-document.getElementById('topScorers').innerHTML=sorted.slice(0,5).map((x,i)=>`<div class="player"><strong>${i+1}. ${esc(x.p.name)}</strong><span class="pill">${x.s.goals} but(s)</span></div>`).join('')||'<div class="empty">Ajoute des joueurs pour voir le classement.</div>';
-
-let ranked=[...data.players].map(p=>({p,s:statsFor(p.id)})).sort((a,b)=>b.s[rankSort]-a.s[rankSort]||b.s.wins-a.s.wins||b.s.goals-a.s.goals||a.p.name.localeCompare(b.p.name));
-let cols=[['played','Matchs'],['goals','Buts'],['wins','Vict.'],['draws','Nul'],['losses','Déf.']];
-document.getElementById('rankingList').innerHTML=ranked.length?`<table><thead><tr><th>Nom</th>${cols.map(c=>`<th class="${c[0]===rankSort?'sorted':''}">${c[1]}</th>`).join('')}</tr></thead><tbody>${ranked.map(x=>`<tr><td><strong>${esc(x.p.name)}</strong></td>${cols.map(c=>`<td class="num ${c[0]===rankSort?'sorted':''}">${x.s[c[0]]}</td>`).join('')}</tr>`).join('')}</tbody></table>`:'<div class="empty">Aucun joueur enregistré.</div>';
-
-document.getElementById('historyList').innerHTML=data.matches.map(m=>matchHTML(m,true)).join('')||'<div class="card"><div class="empty">Tes matchs terminés apparaîtront ici.</div></div>';
-document.querySelectorAll('[data-delmatch]').forEach(b=>b.onclick=()=>{
-if(confirm('Supprimer ce match ? Les statistiques des joueurs seront recalculées.')){
-data.matches=data.matches.filter(m=>String(m.id)!==b.dataset.delmatch);
-save();
-}
-});
-
-renderStats();
+<div class="card" style="padding:12px 16px">
+<div class="row"><span class="small">Buts par match</span><strong>${s.played?(s.goals/s.played).toFixed(1).replace('.',','):'–'}</strong></div>
+<div class="row" style="margin-top:8px"><span class="small">Série en cours</span><strong>${curText(st)}</strong></div>
+<div class="row" style="margin-top:8px"><span class="small">Meilleure série de victoires</span><strong>${st.bestW}</strong></div>
+<div class="row" style="margin-top:8px"><span class="small">Pire série de défaites</span><strong>${st.bestL}</strong></div>
+<div class="row" style="margin-top:8px"><span class="small">Forme (5 derniers)</span>${f.length?`<span class="dots">${f.map(r=>`<i class="${r}"></i>`).join('')}</span>`:'<strong>–</strong>'}</div>
+</div>
+${trophies.length?`<div class="sec-title">Trophées</div><div>${trophies.map(t=>`<span class="chip">${t.icon} ${t.title}</span>`).join('')}</div>`:''}
+<div class="insights">
+${insight('good','Meilleur partenaire',rel.partner,o=>`${o.V} V · ${o.N} N · ${o.D} D ensemble sur ${o.played} matchs`)}
+${insight('bad','Bête noire',rel.nemesis,rec)}
+${insight('','Victime favorite',rel.victim,rec)}
+</div>
+<div class="sec-title">Évolution</div>
+${charts}
+<div class="sec-title">Ses matchs</div>
+<div class="card" style="padding:4px 16px">${mine.length?mine.map(m=>{
+let sd=sideOf(m,id),r=resultFor(m,sd);
+return `<div class="mrow"><div><div class="mdate">${esc(fmtDate(m.date))}</div><div class="small">${goalsOf(m,id)} but(s) · Équipe ${sd}</div></div><div style="display:flex;align-items:center;gap:10px"><span class="mini">${m.scoreA}–${m.scoreB}</span><span class="res ${r}">${r}</span></div></div>`;
+}).join(''):'<div class="empty">Aucun match joué.</div>'}</div>`);
 }
 
 /* ---------- Sauvegarde ---------- */
 function backupText(){
-return JSON.stringify({app:'five-stats',version:1,exportedAt:new Date().toISOString(),data:{players:data.players,matches:data.matches}},null,1);
+return JSON.stringify({app:'five-stats',version:2,exportedAt:new Date().toISOString(),data:{players:data.players,matches:data.matches,trash:data.trash}},null,1);
+}
+
+function setLastBackup(){
+try{localStorage.setItem(LASTB,new Date().toISOString())}catch(e){}
+renderBanner();
+renderBackupInfo();
+}
+
+function needBackup(){
+if(!data.players.length&&!data.matches.length)return false;
+let last=null;
+try{last=localStorage.getItem(LASTB)}catch(e){}
+return !last||daysSince(last)>14;
+}
+
+function renderBackupInfo(){
+let last=null;
+try{last=localStorage.getItem(LASTB)}catch(e){}
+document.getElementById('lastBackupInfo').textContent=last?'Dernière sauvegarde : '+new Date(last).toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'}):'Aucune sauvegarde enregistrée pour le moment.';
+}
+
+function renderBanner(){
+let el=document.getElementById('backupBanner');
+if(dismissedBanner||!needBackup()){el.innerHTML='';return}
+let last=null;
+try{last=localStorage.getItem(LASTB)}catch(e){}
+let msg=last?`Dernière sauvegarde il y a ${Math.floor(daysSince(last))} jours.`:'Tu n’as encore jamais sauvegardé tes données.';
+el.innerHTML=`<div class="notice"><strong>Pense à sauvegarder tes données</strong><div style="margin:4px 0 10px">${msg}</div><div style="display:flex;gap:8px"><button class="primary" id="bannerGo" style="padding:10px 14px">Sauvegarder</button><button class="secondary" id="bannerLater" style="padding:10px 14px">Plus tard</button></div></div>`;
+document.getElementById('bannerGo').onclick=()=>{
+showPage('players');
+setTimeout(()=>document.getElementById('backupCard').scrollIntoView({behavior:'smooth'}),60);
+};
+document.getElementById('bannerLater').onclick=()=>{dismissedBanner=true;renderBanner()};
 }
 
 document.getElementById('exportBtn').onclick=async()=>{
@@ -643,6 +1068,7 @@ try{
 let file=new File([text],name,{type:'application/json'});
 if(navigator.canShare&&navigator.canShare({files:[file]})){
 await navigator.share({files:[file],title:'Sauvegarde Five Stats'});
+setLastBackup();
 return;
 }
 }catch(e){
@@ -654,12 +1080,13 @@ a.download=name;
 document.body.appendChild(a);
 a.click();
 a.remove();
+setLastBackup();
 };
 
 document.getElementById('copyBtn').onclick=()=>{
 if(!navigator.clipboard){alert('Copie impossible sur ce navigateur. Utilise plutôt « Exporter mes données ».');return;}
 navigator.clipboard.writeText(backupText())
-.then(()=>alert('Sauvegarde copiée. Colle-la par exemple dans une note ou un message à toi-même.'))
+.then(()=>{setLastBackup();alert('Sauvegarde copiée. Colle-la par exemple dans une note ou un message à toi-même.')})
 .catch(()=>alert('Copie impossible. Utilise plutôt « Exporter mes données ».'));
 };
 
@@ -672,9 +1099,11 @@ let ok=d&&Array.isArray(d.players)&&Array.isArray(d.matches)
 &&d.players.every(p=>p&&p.id&&typeof p.name==='string')
 &&d.matches.every(m=>m&&Array.isArray(m.teamA)&&Array.isArray(m.teamB)&&Array.isArray(m.events)&&typeof m.scoreA==='number'&&typeof m.scoreB==='number');
 if(!ok){alert('Ce fichier n’est pas une sauvegarde Five Stats valide.');return}
+let trash=Array.isArray(d.trash)?d.trash.filter(t=>t&&t.match&&Array.isArray(t.match.teamA)&&Array.isArray(t.match.teamB)&&Array.isArray(t.match.events)):[];
 if(!confirm(`Remplacer tes données actuelles par cette sauvegarde (${d.players.length} joueur(s), ${d.matches.length} match(s)) ?`))return;
-data={players:d.players,matches:d.matches};
+data={players:d.players,matches:d.matches,trash};
 save();
+setLastBackup();
 alert('Sauvegarde importée.');
 }
 
@@ -693,6 +1122,108 @@ if(!t.value.trim()){alert('Colle d’abord le texte de la sauvegarde.');return}
 importData(t.value);
 t.value='';
 };
+
+/* ---------- Analyses (affichage) ---------- */
+function renderVs(list){
+let box=document.getElementById('vsBox');
+if(!data.players.length){
+box.innerHTML='<div class="empty">Ajoute des joueurs pour voir les face-à-face.</div>';
+return;
+}
+if(!pExists(vsPlayer))vsPlayer=data.players[0].id;
+let rel=relations(vsPlayer,list);
+let rec=o=>`${o.V} V · ${o.N} N · ${o.D} D sur ${o.played} matchs`;
+let rows=[...rel.opp].sort((x,y)=>y.played-x.played);
+box.innerHTML=`<select id="vsSelect">${data.players.map(p=>`<option value="${p.id}" ${p.id===vsPlayer?'selected':''}>${esc(p.name)}</option>`).join('')}</select>
+<div class="insights">
+${insight('bad','Bête noire',rel.nemesis,rec)}
+${insight('good','Victime favorite',rel.victim,rec)}
+${insight('','Meilleur partenaire',rel.partner,o=>`${o.V} V · ${o.N} N · ${o.D} D ensemble sur ${o.played} matchs`)}
+</div>
+${rows.length?`<table><thead><tr><th>Face à</th><th>Matchs</th><th>V</th><th>N</th><th>D</th></tr></thead><tbody>${rows.map(o=>`<tr><td><strong>${esc(playerName(o.id))}</strong></td><td>${o.played}</td><td>${o.V}</td><td>${o.N}</td><td>${o.D}</td></tr>`).join('')}</tbody></table>`:'<div class="empty">Aucun match contre un autre joueur sur cette période.</div>'}`;
+document.getElementById('vsSelect').onchange=e=>{vsPlayer=e.target.value;renderVs(filtered());};
+}
+
+function renderStats(){
+let list=filtered();
+let rows=data.players.map(p=>({p,s:statsFor(p.id,list),st:streaksFor(p.id,list)}));
+
+let byForm=[...rows].sort((a,b)=>(b.s.played>0)-(a.s.played>0)||pct(b.s.wins,b.s.played)-pct(a.s.wins,a.s.played)||b.s.played-a.s.played);
+document.getElementById('formBox').innerHTML=byForm.length?`<table><thead><tr><th>Nom</th><th>% vict.</th><th>Buts/match</th><th>Forme</th></tr></thead><tbody>${byForm.map(x=>{
+let f=formOf(x.p.id,list);
+return `<tr data-pid="${x.p.id}"><td><strong>${esc(x.p.name)}</strong></td><td class="num">${x.s.played?pct(x.s.wins,x.s.played)+'%':'–'}</td><td class="num">${x.s.played?(x.s.goals/x.s.played).toFixed(1).replace('.',','):'–'}</td><td>${f.length?`<span class="dots">${f.map(r=>`<i class="${r}"></i>`).join('')}</span>`:'–'}</td></tr>`;
+}).join('')}</tbody></table><p class="hint" style="margin:10px 0 0">Forme : les 5 derniers matchs, du plus ancien au plus récent. Touche un nom pour ouvrir sa fiche.</p>`:'<div class="empty">Ajoute des joueurs pour voir leurs stats.</div>';
+
+let byStreak=[...rows].filter(x=>x.s.played>0).sort((a,b)=>b.st.bestW-a.st.bestW||b.st.curW-a.st.curW);
+document.getElementById('streakBox').innerHTML=byStreak.length?`<table><thead><tr><th>Nom</th><th>En cours</th><th>Meilleure série V</th><th>Pire série D</th></tr></thead><tbody>${byStreak.map(x=>`<tr data-pid="${x.p.id}"><td><strong>${esc(x.p.name)}</strong></td><td class="num">${curText(x.st)}</td><td class="num">${x.st.bestW}</td><td class="num">${x.st.bestL}</td></tr>`).join('')}</tbody></table>`:'<div class="empty">Aucun match sur cette période.</div>';
+
+let tr=computeTrophies(list);
+document.getElementById('trophyBox').innerHTML=tr.length?tr.map(t=>`<div class="player"><div><strong>${t.icon} ${t.title}</strong><div class="small">${esc(t.names)} · ${esc(t.text)}</div></div></div>`).join(''):'<div class="empty">Les trophées apparaîtront après quelques matchs.</div>';
+
+let duos=computeGroups(list,2,2);
+let best=duos.filter(d=>d.V>0).sort((x,y)=>pct(y.V,y.played)-pct(x.V,x.played)||y.played-x.played).slice(0,5);
+let worst=duos.filter(d=>d.D>0).sort((x,y)=>pct(x.V,x.played)-pct(y.V,y.played)||y.played-x.played).slice(0,3);
+document.getElementById('duoBest').innerHTML=best.map(groupRow).join('')||'<div class="empty">Il faut au moins 2 matchs joués ensemble pour former un duo.</div>';
+document.getElementById('duoWorst').innerHTML=worst.map(groupRow).join('')||'<div class="empty">Aucun duo en difficulté pour le moment.</div>';
+
+let fives=computeGroups(list,5,2).filter(g=>g.V>0).sort((x,y)=>pct(y.V,y.played)-pct(x.V,x.played)||y.played-x.played||y.V-x.V).slice(0,3);
+document.getElementById('fiveBox').innerHTML=fives.map(groupRow).join('')||'<div class="empty">Il faut un groupe de 5 joueurs ayant gagné ensemble sur au moins 2 matchs.</div>';
+
+renderVs(list);
+
+if(!list.length){
+document.getElementById('recordsBox').innerHTML='<div class="empty">Aucun match sur cette période.</div>';
+}else{
+let big=list.reduce((b,m)=>Math.abs(m.scoreA-m.scoreB)>(b?Math.abs(b.scoreA-b.scoreB):0)?m:b,null);
+let most=list.reduce((b,m)=>(!b||m.events.length>b.events.length)?m:b,null);
+let best1=null;
+list.forEach(m=>{
+let c={};
+m.events.forEach(e=>c[e.scorer]=(c[e.scorer]||0)+1);
+Object.entries(c).forEach(([id,n])=>{if(!best1||n>best1.n)best1={id,n,m};});
+});
+let bw=rows.reduce((b,x)=>x.st.bestW>(b?b.st.bestW:0)?x:b,null);
+let bl=rows.reduce((b,x)=>x.st.bestL>(b?b.st.bestL:0)?x:b,null);
+let r=[];
+if(big)r.push(`<div class="player"><div><strong>Plus large victoire</strong><div class="small">${esc(fmtDate(big.date))}</div></div><span class="pill">${big.scoreA} – ${big.scoreB}</span></div>`);
+r.push(`<div class="player"><div><strong>Match le plus prolifique</strong><div class="small">${esc(fmtDate(most.date))}</div></div><span class="pill">${most.events.length} buts</span></div>`);
+if(best1)r.push(`<div class="player"><div><strong>Plus de buts en un match</strong><div class="small">${esc(playerName(best1.id))} · ${esc(fmtDate(best1.m.date))}</div></div><span class="pill">${best1.n} buts</span></div>`);
+if(bw)r.push(`<div class="player"><div><strong>Meilleure série de victoires</strong><div class="small">${esc(bw.p.name)}</div></div><span class="pill">${bw.st.bestW} d’affilée</span></div>`);
+if(bl)r.push(`<div class="player"><div><strong>Plus longue série de défaites</strong><div class="small">${esc(bl.p.name)}</div></div><span class="pill">${bl.st.bestL} d’affilée</span></div>`);
+document.getElementById('recordsBox').innerHTML=r.join('');
+}
+}
+
+/* ---------- Affichage global ---------- */
+function renderAll(){
+renderPlayers();
+renderPeriodBars();
+renderBanner();
+renderBackupInfo();
+let played=data.matches.length;
+let goals=data.matches.reduce((n,m)=>n+m.events.length,0);
+document.getElementById('dashboardStats').innerHTML=`<div class="stat"><strong>${played}</strong><span>Matchs</span></div><div class="stat"><strong>${goals}</strong><span>Buts</span></div><div class="stat"><strong>${data.players.length}</strong><span>Joueurs</span></div>`;
+document.getElementById('matchCount').textContent=played+' enregistré(s)';
+document.getElementById('recentMatches').innerHTML=data.matches.slice(0,4).map(m=>matchHTML(m,false)).join('')||'<div class="empty">Aucun match enregistré.</div>';
+
+let sorted=[...data.players].map(p=>({p,s:statsFor(p.id)})).sort((a,b)=>b.s.goals-a.s.goals);
+document.getElementById('topScorers').innerHTML=sorted.slice(0,5).map((x,i)=>`<div class="player link" data-pid="${x.p.id}"><strong>${i+1}. ${esc(x.p.name)}</strong><span class="pill">${x.s.goals} but(s)</span></div>`).join('')||'<div class="empty">Ajoute des joueurs pour voir le classement.</div>';
+
+let list=filtered();
+let ranked=[...data.players].map(p=>({p,s:statsFor(p.id,list)})).sort((a,b)=>b.s[rankSort]-a.s[rankSort]||b.s.wins-a.s.wins||b.s.goals-a.s.goals||a.p.name.localeCompare(b.p.name));
+let cols=[['played','Matchs'],['goals','Buts'],['wins','Vict.'],['draws','Nul'],['losses','Déf.']];
+document.getElementById('rankingList').innerHTML=ranked.length?`<table><thead><tr><th>Nom</th>${cols.map(c=>`<th class="${c[0]===rankSort?'sorted':''}">${c[1]}</th>`).join('')}</tr></thead><tbody>${ranked.map(x=>`<tr data-pid="${x.p.id}"><td><strong>${esc(x.p.name)}</strong></td>${cols.map(c=>`<td class="num ${c[0]===rankSort?'sorted':''}">${x.s[c[0]]}</td>`).join('')}</tr>`).join('')}</tbody></table>`:'<div class="empty">Aucun joueur enregistré.</div>';
+
+document.getElementById('historyList').innerHTML=data.matches.map(m=>matchHTML(m,true)).join('')||'<div class="card"><div class="empty">Tes matchs terminés apparaîtront ici.</div></div>';
+document.querySelectorAll('[data-delmatch]').forEach(b=>b.onclick=()=>deleteMatch(b.dataset.delmatch));
+document.querySelectorAll('[data-edit]').forEach(b=>b.onclick=()=>openEdit(b.dataset.edit));
+document.querySelectorAll('[data-share]').forEach(b=>b.onclick=()=>openShare(b.dataset.share));
+renderTrash();
+
+renderStats();
+}
+
+document.getElementById('rankSort').onchange=e=>{rankSort=e.target.value;renderAll();};
 
 renderAll();
 renderTeamChoices();
